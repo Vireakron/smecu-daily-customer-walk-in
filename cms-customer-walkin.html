@@ -1451,8 +1451,14 @@
     const STORAGE_KEY = 'crm_walkin_entries_v3';
     const ROLE_KEY = 'crm_walkin_role_v3';
     const GSHEET_KEY = 'crm_walkin_gsheet_url';
+    const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyjemtCkLvIzY_Tx-jkggsVJEbjBgZtI32SclPcUkqFrySpHUauil56R0ABmXrKcuZcSQ/exec';
     const FILLED_BY_KEY = 'crm_walkin_filled_by';
     const ROLE_PINS = { manager: '482910' };
+
+    function getGSheetUrl() {
+      const saved = localStorage.getItem(GSHEET_KEY);
+      return saved === null ? DEFAULT_GSHEET_URL : saved;
+    }
 
     let currentRole = null;
     let entries = [];
@@ -1541,10 +1547,10 @@
         } catch (err) {}
       }
 
-      const gsheetUrl = localStorage.getItem(GSHEET_KEY);
+      const gsheetUrl = getGSheetUrl();
       if (gsheetUrl) {
         try {
-          const res = await fetch(gsheetUrl);
+          const res = await fetch(gsheetUrl, { cache: 'no-store' });
           if (res.ok) {
             const data = await res.json();
             if (Array.isArray(data)) {
@@ -1581,7 +1587,7 @@
           showToast('⚠️ មិនអាចផ្ញើទៅ Server បានទេ');
         }
       } else if (backendMode === 'gsheet') {
-        const gsheetUrl = localStorage.getItem(GSHEET_KEY);
+        const gsheetUrl = getGSheetUrl();
         if (gsheetUrl) {
           try {
             await fetch(gsheetUrl, {
@@ -2083,7 +2089,7 @@
     }
 
     function openSyncModal() {
-      document.getElementById('gsheet-url').value = localStorage.getItem(GSHEET_KEY) || '';
+      document.getElementById('gsheet-url').value = getGSheetUrl() || '';
       document.getElementById('sync-modal').classList.add('open');
     }
     function closeSyncModal() { document.getElementById('sync-modal').classList.remove('open'); }
@@ -2099,7 +2105,7 @@
       }
     }
     async function clearGSheetUrl() {
-      localStorage.removeItem(GSHEET_KEY);
+      localStorage.setItem(GSHEET_KEY, '');
       document.getElementById('gsheet-url').value = '';
       closeSyncModal();
       await loadEntries();
