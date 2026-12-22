@@ -1451,13 +1451,80 @@
     const STORAGE_KEY = 'crm_walkin_entries_v3';
     const ROLE_KEY = 'crm_walkin_role_v3';
     const GSHEET_KEY = 'crm_walkin_gsheet_url';
-    const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyo8FNmsirnvUgUvryf0uvN-pXzYT8MBSEarzAX074-OjVtmj7KZoMJ9mHpK_KT_Qay/exec';
+    const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbxYoxfKhAYELAEcxJyQzJF4vzT91zKYW3-rpSutzTEYShqXx4QPu0pCne-y1oKGRqdo/exec';
+    const OLD_BROKEN_GSHEET_URLS = new Set([
+      'https://script.google.com/macros/s/AKfycbyjemtCkLvIzY_Tx-jkggsVJEbjBgZtI32SclPcUkqFrySpHUauil56R0ABmXrKcuZcSQ/exec',
+      'https://script.google.com/macros/s/AKfycbyo8FNmsirnvUgUvryf0uvN-pXzYT8MBSEarzAX074-OjVtmj7KZoMJ9mHpK_KT_Qay/exec'
+    ]);
     const FILLED_BY_KEY = 'crm_walkin_filled_by';
     const ROLE_PINS = { manager: '482910' };
 
     function getGSheetUrl() {
       const saved = localStorage.getItem(GSHEET_KEY);
-      return saved === null ? DEFAULT_GSHEET_URL : saved;
+      if (saved === null || OLD_BROKEN_GSHEET_URLS.has(saved)) {
+        return DEFAULT_GSHEET_URL;
+      }
+      return saved;
+    }
+
+    function normalizeDateToISO(val) {
+      if (!val) return '';
+      const s = String(val).trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      if (/^\d{4}-\d{2}-\d{2}T/.test(s)) return s.slice(0, 10);
+      const months = { jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06', jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12' };
+      const dMonY = s.match(/^(\d{1,2})[-/\s]([A-Za-z]{3,})[-/\s](\d{4})$/);
+      if (dMonY) {
+        const m = months[dMonY[2].slice(0, 3).toLowerCase()];
+        if (m) return `${dMonY[3]}-${m}-${String(dMonY[1]).padStart(2, '0')}`;
+      }
+      const dmy = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      if (dmy) {
+        return `${dmy[3]}-${String(dmy[2]).padStart(2, '0')}-${String(dmy[1]).padStart(2, '0')}`;
+      }
+      const parsed = new Date(s);
+      if (!isNaN(parsed.getTime())) {
+        return `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, '0')}-${String(parsed.getDate()).padStart(2, '0')}`;
+      }
+      return s;
+    }
+
+    function normalizeTimeTo24h(val) {
+      if (!val) return '';
+      const s = String(val).trim();
+      if (/^\d{2}:\d{2}$/.test(s)) return s;
+      const m12 = s.match(/^(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM)$/i);
+      if (m12) {
+        let h = parseInt(m12[1], 10);
+        const min = m12[2];
+        const ampm = m12[3].toUpperCase();
+        if (ampm === 'PM' && h < 12) h += 12;
+        if (ampm === 'AM' && h === 12) h = 0;
+        return `${String(h).padStart(2, '0')}:${min}`;
+      }
+      const m24 = s.match(/^(\d{1,2}):(\d{2})/);
+      if (m24) return `${String(m24[1]).padStart(2, '0')}:${m24[2]}`;
+      return s;
+    }
+
+    function normalizeGSheetEntry(item, idx) {
+      return {
+        id: Number(item.id || item.rowIndex || item.no || (idx + 1)),
+        rowIndex: item.rowIndex,
+        date: normalizeDateToISO(item.date),
+        time: normalizeTimeTo24h(item.time),
+        customerType: String(item.customerType || 'ថ្មី').trim() || 'ថ្មី',
+        location: String(item.location || '-').trim() || '-',
+        businessName: String(item.businessName || '-').trim() || '-',
+        rep: String(item.rep ?? item.representative ?? '-').trim() || '-',
+        phone: String(item.phone || '-').trim() || '-',
+        businessType: String(item.businessType || '').trim(),
+        serviceUsed: String(item.serviceUsed || '').trim(),
+        channel: String(item.channel || 'មកផ្ទាល់').trim() || 'មកផ្ទាល់',
+        referral: String(item.referral ?? item.referralSource ?? '').trim(),
+        challenges: String(item.challenges || '').trim(),
+        filledBy: String(item.filledBy || '').trim()
+      };
     }
 
     let currentRole = null;
@@ -1552,9 +1619,10 @@
         try {
           const res = await fetch(gsheetUrl, { cache: 'no-store' });
           if (res.ok) {
-            const data = await res.json();
-            if (Array.isArray(data)) {
-              entries = data;
+            const payload = await res.json();
+            const list = Array.isArray(payload) ? payload : (Array.isArray(payload?.data) ? payload.data : null);
+            if (list) {
+              entries = list.map((item, idx) => normalizeGSheetEntry(item, idx));
               backendMode = 'gsheet';
               document.getElementById('sync-status-text').textContent = 'Google Sheets';
               localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
