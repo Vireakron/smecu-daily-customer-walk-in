@@ -10,35 +10,51 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --brand: #1d4ed8;
-      --brand-dark: #1e3a8a;
-      --brand-light: #eff6ff;
-      --bg: #f1f5f9;
-      --card: #ffffff;
+      --blue-deep: #1e3a8a;
+      --blue-primary: #2563eb;
+      --blue-soft: #eff6ff;
+      --blue-tint: #dbeafe;
+      --blue-dim: rgba(37, 99, 235, 0.16);
+      --glass-bg: rgba(255, 255, 255, 0.82);
+      --glass-bg-strong: rgba(255, 255, 255, 0.96);
+      --glass-border: rgba(37, 99, 235, 0.16);
+      --glass-input: rgba(248, 250, 252, 0.92);
       --text: #0f172a;
+      --text-soft: #334155;
       --muted: #64748b;
-      --border: #e2e8f0;
       --success: #059669;
-      --success-bg: #ecfdf5;
-      --warning: #d97706;
-      --warning-bg: #fffbeb;
-      --purple: #7c3aed;
-      --purple-bg: #f5f3ff;
       --danger: #dc2626;
-      --danger-bg: #fef2f2;
-      --radius: 12px;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Kantumruy Pro', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 10% 18%, rgba(37, 99, 235, 0.24), transparent 36%),
+        radial-gradient(circle at 88% 22%, rgba(56, 189, 248, 0.24), transparent 34%),
+        radial-gradient(circle at 75% 86%, rgba(30, 64, 175, 0.20), transparent 40%),
+        radial-gradient(circle at 18% 82%, rgba(147, 197, 253, 0.35), transparent 38%),
+        linear-gradient(145deg, #f8fbff 0%, #eaf2ff 50%, #dbeafe 100%);
+      background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
       font-size: 14px;
       line-height: 1.5;
+    }
+
+    /* Liquid Glass Utility (White & Blue) */
+    .glass {
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      box-shadow:
+        0 18px 45px rgba(30, 58, 138, 0.11),
+        0 2px 10px rgba(30, 58, 138, 0.05),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(37, 99, 235, 0.08);
     }
 
     /* ==================== LOGIN SCREEN ==================== */
@@ -48,133 +64,70 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 50%, #0f172a 100%);
     }
 
     .login-card {
-      background: #ffffff;
-      border-radius: 16px;
+      border-radius: 20px;
       width: 100%;
-      max-width: 460px;
-      padding: 32px 28px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+      max-width: 440px;
+      padding: 34px 30px;
     }
 
-    .login-brand {
-      text-align: center;
-      margin-bottom: 24px;
-    }
+    .login-brand { text-align: center; margin-bottom: 24px; }
 
     .login-logo {
-      width: 56px;
-      height: 56px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #2563eb, #1e40af);
-      color: #fff;
-      font-size: 24px;
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      color: #ffffff;
+      font-size: 26px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 12px;
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.28);
     }
 
-    .login-brand h1 {
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--text);
-    }
+    .login-brand h1 { font-size: 19px; font-weight: 700; color: var(--text); }
+    .login-brand p { font-size: 13px; color: var(--muted); margin-top: 4px; }
 
-    .login-brand p {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .role-cards {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .role-card {
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 12px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      background: #f8fafc;
-    }
-
-    .role-card:hover {
-      border-color: #93c5fd;
-      background: #fff;
-    }
-
-    .role-card.selected {
-      border-color: var(--brand);
-      background: var(--brand-light);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
-    }
-
-    .role-card-icon {
-      font-size: 26px;
-      margin-bottom: 6px;
-    }
-
-    .role-card-title {
-      font-weight: 700;
-      font-size: 13.5px;
-      color: var(--text);
-    }
-
-    .role-card-desc {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 3px;
-      line-height: 1.35;
-    }
-
-    .pin-group {
-      margin-bottom: 18px;
-    }
-
+    .pin-group { margin-bottom: 18px; }
     .pin-group label {
       display: block;
       font-size: 13px;
       font-weight: 600;
-      margin-bottom: 6px;
-      color: #334155;
+      margin-bottom: 8px;
+      color: var(--blue-deep);
     }
 
     .pin-group input {
       width: 100%;
-      padding: 11px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 15px;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 12px;
+      font-size: 16px;
       font-family: 'Inter', sans-serif;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.25em;
       text-align: center;
       outline: none;
     }
-
     .pin-group input:focus {
-      border-color: var(--brand);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+      border-color: var(--blue-primary);
+      box-shadow: 0 0 0 3px var(--blue-dim);
     }
 
     .login-hint {
       margin-top: 16px;
       padding: 11px 14px;
-      background: #f8fafc;
-      border: 1px dashed #cbd5e1;
+      background: var(--blue-soft);
+      border: 1px dashed #93c5fd;
       border-radius: 10px;
       font-size: 12px;
-      color: #475569;
-      line-height: 1.6;
+      color: var(--text-soft);
+      text-align: center;
     }
 
     .login-error {
@@ -188,8 +141,10 @@
 
     /* ==================== TOP NAVBAR ==================== */
     .topbar {
-      background: #ffffff;
-      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(15, 37, 87, 0.90) 0%, rgba(30, 58, 138, 0.86) 100%);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.24);
       padding: 12px 28px;
       display: flex;
       align-items: center;
@@ -198,76 +153,68 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 4px 16px rgba(15, 37, 87, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
 
     .topbar-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #2563eb, #1e40af);
-      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      font-size: 19px;
       flex-shrink: 0;
     }
 
     .topbar-left h1 {
       font-size: 16.5px;
       font-weight: 700;
-      color: var(--text);
+      color: #ffffff;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .topbar-left p {
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .topbar-left p { font-size: 12px; color: #dbeafe; }
 
     .role-badge {
       font-size: 11px;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
     }
-    .role-badge.manager { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
-    .role-badge.entry { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .role-badge.manager {
+      background: #ffffff;
+      color: var(--blue-deep);
+    }
+    .role-badge.entry {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
 
     .sync-pill {
       font-size: 11.5px;
       font-weight: 600;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
-      background: #f1f5f9;
-      color: #475569;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
-    .sync-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #10b981;
-    }
+    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; }
 
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     /* Buttons */
     .btn {
@@ -275,50 +222,339 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      padding: 9px 15px;
-      border-radius: 8px;
+      padding: 9px 16px;
+      border-radius: 10px;
       font-size: 13px;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: all 0.15s ease;
+      transition: all 0.16s ease;
     }
 
     .btn-primary {
-      background: var(--brand);
-      color: #fff;
-      box-shadow: 0 1px 3px rgba(29, 78, 216, 0.25);
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
     }
-    .btn-primary:hover { background: #1e40af; }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1d4ed8, #1e40af);
+      transform: translateY(-1px);
+    }
 
     .btn-outline {
-      background: #fff;
-      color: var(--text);
-      border-color: var(--border);
-    }
-    .btn-outline:hover { background: #f8fafc; border-color: #cbd5e1; }
-
-    .btn-sm { padding: 6px 10px; font-size: 12px; }
-
-    .btn-danger-ghost {
-      background: transparent;
-      color: var(--danger);
-      padding: 5px 8px;
-    }
-    .btn-danger-ghost:hover { background: var(--danger-bg); }
-
-    .btn-edit-ghost {
-      background: transparent;
-      color: var(--brand);
-      padding: 5px 8px;
-    }
-    .btn-edit-ghost:hover { background: var(--brand-light); }
-
-    /* Sub-tabs */
-    .subtabs-bar {
       background: #ffffff;
-      border-bottom: 1px solid var(--border);
+      color: var(--text-soft);
+      border-color: #cbd5e1;
+    }
+    .btn-outline:hover {
+      background: var(--blue-soft);
+      border-color: #93c5fd;
+      color: var(--blue-deep);
+    }
+
+    .topbar .btn-outline {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .topbar .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
+    .topbar .btn-primary {
+      background: #ffffff;
+      color: var(--blue-deep);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+    .topbar .btn-primary:hover {
+      background: #eff6ff;
+    }
+
+    .btn-sm { padding: 6px 11px; font-size: 12px; }
+
+    .btn-danger-ghost { background: transparent; color: var(--danger); padding: 5px 8px; }
+    .btn-danger-ghost:hover { background: #fef2f2; }
+
+    .btn-edit-ghost { background: transparent; color: var(--blue-primary); padding: 5px 8px; }
+    .btn-edit-ghost:hover { background: var(--blue-soft); }
+
+    /* ==================== CENTERED STAFF ENTRY CARD ==================== */
+    .entry-only-wrap {
+      width: 100%;
+      max-width: 960px;
+      margin: 28px auto 44px;
+      padding: 0 20px;
+    }
+
+    .entry-only-card {
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .entry-only-card form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .entry-only-header {
+      background: linear-gradient(135deg, rgba(15, 37, 87, 0.92) 0%, rgba(30, 58, 138, 0.88) 100%);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      padding: 28px 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      position: relative;
+    }
+
+    .entry-header-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .entry-only-header h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .entry-only-header p {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .entry-only-header .tag-gold {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 5px 12px;
+      font-size: 12px;
+    }
+
+    .filled-by-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 5px 12px;
+      font-size: 13px;
+      color: var(--text-soft);
+      margin-left: auto;
+    }
+
+    .filled-by-wrap label {
+      font-weight: 600;
+      color: #0f2557;
+      white-space: nowrap;
+      font-size: 13px;
+    }
+
+    .filled-by-wrap select {
+      background: transparent;
+      border: none;
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+      padding-right: 4px;
+    }
+
+    .filled-by-wrap select option {
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    .entry-only-body {
+      background: transparent;
+      padding: 30px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .section-block {
+      background: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(22px) saturate(170%);
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-radius: 18px;
+      padding: 26px 28px;
+      box-shadow:
+        0 8px 28px rgba(30, 58, 138, 0.06),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title.sec-blue { color: #0f2557; }
+    .section-title.sec-green { color: #047857; }
+
+    .sec-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .sec-num.blue {
+      background: #0f2557;
+      color: #ffffff;
+    }
+    .sec-num.green {
+      background: #059669;
+      color: #ffffff;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px 26px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 12px 14px;
+      border: 1px solid rgba(148, 163, 184, 0.42);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(10px);
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
+      outline: none;
+      transition: all 0.16s ease;
+    }
+
+    .form-group select option {
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+      line-height: 1.6;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: #94a3b8;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--blue-primary);
+      box-shadow: 0 0 0 3px var(--blue-dim);
+      background: #ffffff;
+    }
+
+    .entry-success-banner {
+      display: none;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .entry-success-banner.show { display: flex; }
+
+    .entry-only-footer {
+      padding: 18px 32px;
+      background: rgba(255, 255, 255, 0.52);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(255, 255, 255, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .entry-only-footer .btn { padding: 12px 26px; font-size: 14.5px; }
+
+    .lock-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ==================== MANAGER SUBTABS & DASHBOARD ==================== */
+    .subtabs-bar {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--glass-border);
       padding: 0 28px;
       display: flex;
       align-items: center;
@@ -330,7 +566,7 @@
     .subtabs { display: flex; gap: 6px; }
 
     .subtab {
-      padding: 12px 16px;
+      padding: 13px 18px;
       font-size: 13.5px;
       font-weight: 600;
       color: var(--muted);
@@ -344,30 +580,25 @@
       gap: 8px;
       transition: all 0.15s;
     }
-
     .subtab:hover { color: var(--text); }
-    .subtab.active {
-      color: var(--brand);
-      border-bottom-color: var(--brand);
-    }
+    .subtab.active { color: var(--blue-primary); border-bottom-color: var(--blue-primary); }
 
     .count-badge {
       background: #e2e8f0;
       color: #334155;
       font-size: 11px;
-      padding: 1px 7px;
+      padding: 1px 8px;
       border-radius: 999px;
       font-weight: 700;
     }
     .subtab.active .count-badge {
-      background: var(--brand-light);
-      color: var(--brand);
+      background: var(--blue-tint);
+      color: var(--blue-deep);
     }
 
-    /* Main Content */
     .content {
       padding: 22px 28px 40px;
-      max-width: 1440px;
+      max-width: 1460px;
       width: 100%;
       margin: 0 auto;
     }
@@ -375,124 +606,10 @@
     .view { display: none; }
     .view.active { display: block; }
 
-    /* ==================== FRONT-DESK ENTRY ONLY VIEW (FULL SCREEN) ==================== */
-    .entry-only-wrap {
-      width: 100%;
-      padding: 20px 28px 36px;
-      min-height: calc(100vh - 64px);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .entry-only-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
-      overflow: hidden;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .entry-only-card form {
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .entry-only-header {
-      background: linear-gradient(135deg, #eff6ff, #f8fafc);
-      padding: 22px 32px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .entry-only-header h2 {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .entry-only-header p {
-      font-size: 13.5px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .entry-only-body {
-      padding: 28px 32px;
-      flex: 1;
-    }
-
-    .entry-only-body .form-grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px 24px;
-    }
-
-    .entry-only-body .form-group label {
-      font-size: 14px;
-      margin-bottom: 2px;
-    }
-
-    .entry-only-body .form-group input,
-    .entry-only-body .form-group select {
-      padding: 13px 14px;
-      font-size: 15px;
-      border-radius: 10px;
-    }
-
-    .entry-success-banner {
-      display: none;
-      background: var(--success-bg);
-      border: 1px solid #a7f3d0;
-      color: #065f46;
-      padding: 14px 18px;
-      border-radius: 10px;
-      margin-bottom: 20px;
-      font-size: 14.5px;
-      font-weight: 600;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .entry-success-banner.show { display: flex; }
-
-    .entry-only-footer {
-      padding: 18px 32px;
-      background: #f8fafc;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .entry-only-footer .btn {
-      padding: 12px 24px;
-      font-size: 14.5px;
-    }
-
-    .lock-note {
-      font-size: 12.5px;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* ==================== DASHBOARD STYLES ==================== */
     .filter-bar {
-      background: var(--card);
-      border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 14px 18px;
       margin-bottom: 20px;
-      box-shadow: var(--shadow);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -500,38 +617,19 @@
       flex-wrap: wrap;
     }
 
-    .filter-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .filter-label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .filter-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .filter-label { font-size: 13px; font-weight: 600; color: var(--blue-deep); }
 
     .date-input-wrap {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
       border-radius: 8px;
       padding: 5px 10px;
     }
-
-    .date-input-wrap span {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
+    .date-input-wrap span { font-size: 12px; color: var(--muted); }
     .date-input-wrap input[type="date"] {
       border: none;
       background: transparent;
@@ -540,28 +638,25 @@
       color: var(--text);
       font-weight: 600;
       outline: none;
-      cursor: pointer;
     }
 
     .preset-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-
     .preset-pill {
-      padding: 6px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--muted);
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-soft);
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
-      transition: all 0.15s;
     }
-    .preset-pill:hover { border-color: #93c5fd; color: var(--brand); }
+    .preset-pill:hover { border-color: var(--blue-primary); color: var(--blue-primary); }
     .preset-pill.active {
-      background: var(--brand);
-      color: #fff;
-      border-color: var(--brand);
+      background: var(--blue-primary);
+      color: #ffffff;
+      border-color: var(--blue-primary);
     }
 
     .kpi-grid {
@@ -572,50 +667,27 @@
     }
 
     .kpi-card {
-      background: var(--card);
-      border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px 20px;
-      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .kpi-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; }
     .kpi-title { font-size: 13px; font-weight: 600; color: var(--muted); }
-
     .kpi-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 17px;
+      width: 36px; height: 36px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; font-size: 17px;
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-tint);
     }
-
-    .kpi-value {
-      font-size: 30px;
-      font-weight: 700;
-      font-family: 'Inter', 'Kantumruy Pro', sans-serif;
-      color: var(--text);
-      line-height: 1.1;
-    }
-
+    .kpi-value { font-size: 30px; font-weight: 700; font-family: 'Inter', 'Kantumruy Pro', sans-serif; color: var(--blue-deep); line-height: 1.1; }
     .kpi-sub { font-size: 12px; color: var(--muted); }
 
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 20px 22px;
-      box-shadow: var(--shadow);
       margin-bottom: 20px;
     }
 
@@ -627,11 +699,10 @@
       margin-bottom: 16px;
       flex-wrap: wrap;
     }
-
     .card-title { font-size: 15px; font-weight: 700; color: var(--text); }
     .card-subtitle { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
 
-    .chart-full-wrap { position: relative; height: 310px; width: 100%; }
+    .chart-full-wrap { position: relative; height: 300px; width: 100%; }
 
     .two-col-grid {
       display: grid;
@@ -643,47 +714,44 @@
 
     .pie-layout {
       display: grid;
-      grid-template-columns: 230px 1fr;
+      grid-template-columns: 220px 1fr;
       gap: 20px;
       align-items: center;
     }
-
-    .pie-canvas-wrap { position: relative; height: 230px; width: 230px; margin: 0 auto; }
+    .pie-canvas-wrap { position: relative; height: 220px; width: 220px; margin: 0 auto; }
 
     .legend-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      max-height: 240px;
+      gap: 8px;
+      max-height: 230px;
       overflow-y: auto;
       padding-right: 4px;
     }
-
     .legend-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       font-size: 13px;
-      padding: 6px 10px;
+      padding: 7px 10px;
       border-radius: 8px;
       background: #f8fafc;
+      border: 1px solid #e2e8f0;
     }
-
     .legend-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .legend-dot { width: 11px; height: 11px; border-radius: 3px; flex-shrink: 0; }
-    .legend-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
-    .legend-val { font-weight: 700; font-family: 'Inter', sans-serif; white-space: nowrap; }
+    .legend-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; color: var(--text); }
+    .legend-val { font-weight: 700; font-family: 'Inter', sans-serif; white-space: nowrap; color: var(--text); }
     .legend-pct { color: var(--muted); font-weight: 500; font-size: 12px; margin-left: 4px; }
 
     .toggle-group {
       display: inline-flex;
       background: #f1f5f9;
       padding: 3px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
+      border-radius: 9px;
+      border: 1px solid #e2e8f0;
     }
-
     .toggle-btn {
       border: none;
       background: transparent;
@@ -696,15 +764,15 @@
       font-family: inherit;
     }
     .toggle-btn.active {
-      background: #fff;
-      color: var(--brand);
-      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+      background: #ffffff;
+      color: var(--blue-primary);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
 
     .bar-list { display: flex; flex-direction: column; gap: 11px; }
     .bar-row-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
-    .bar-track { height: 8px; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2563eb, #3b82f6); }
+    .bar-track { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2563eb, #60a5fa); }
 
     /* Table */
     .table-toolbar {
@@ -720,37 +788,35 @@
     .search-box input {
       width: 100%;
       padding: 9px 12px 9px 36px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
       font-family: inherit;
       font-size: 13px;
       outline: none;
-      background: #f8fafc;
+      background: #ffffff;
+      color: var(--text);
     }
-    .search-box input:focus {
-      background: #fff;
-      border-color: var(--brand);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-    }
+    .search-box input:focus { border-color: var(--blue-primary); }
     .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); }
 
     .filter-select {
       padding: 8px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
       font-family: inherit;
       font-size: 13px;
-      background: #fff;
+      background: #ffffff;
       color: var(--text);
       outline: none;
       cursor: pointer;
     }
+    .filter-select option { background: #ffffff; color: var(--text); }
 
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 1050px; }
-    thead { background: #f8fafc; border-bottom: 1px solid var(--border); }
-    th { text-align: left; padding: 11px 12px; font-weight: 700; color: #334155; white-space: nowrap; font-size: 12.5px; }
-    td { padding: 11px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    .table-wrap { overflow-x: auto; border: 1px solid #cbd5e1; border-radius: 12px; background: #ffffff; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 1180px; }
+    thead { background: var(--blue-soft); border-bottom: 1px solid var(--blue-tint); }
+    th { text-align: left; padding: 12px 12px; font-weight: 700; color: var(--blue-deep); white-space: nowrap; font-size: 12.5px; }
+    td { padding: 11px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; color: var(--text-soft); }
     tbody tr:hover { background: #f8fafc; }
     tbody tr:last-child td { border-bottom: none; }
 
@@ -763,38 +829,18 @@
       font-weight: 600;
       white-space: nowrap;
     }
-    .tag-blue { background: #eff6ff; color: #1d4ed8; }
     .tag-green { background: #ecfdf5; color: #047857; }
-    .tag-amber { background: #fffbeb; color: #b45309; }
     .tag-purple { background: #f5f3ff; color: #6d28d9; }
     .tag-slate { background: #f1f5f9; color: #475569; }
     .tag-soap { background: #ecfeff; color: #0e7490; border: 1px solid #a5f3fc; }
+    .tag-gold { background: var(--blue-soft); color: var(--blue-deep); border: 1px solid #bfdbfe; }
 
-    /* Forms & Modals */
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .form-group { display: flex; flex-direction: column; gap: 5px; }
-    .form-group.full { grid-column: 1 / -1; }
-    .form-group label { font-size: 12.5px; font-weight: 600; color: #334155; }
-    .form-group input, .form-group select {
-      padding: 9px 11px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 13.5px;
-      color: var(--text);
-      outline: none;
-      background: #fff;
-    }
-    .form-group input:focus, .form-group select:focus {
-      border-color: var(--brand);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-    }
-
+    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(2px);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -804,46 +850,47 @@
     .modal-backdrop.open { display: flex; }
 
     .modal {
-      background: #fff;
-      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
       width: 100%;
-      max-width: 680px;
+      max-width: 780px;
       max-height: 92vh;
       overflow-y: auto;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+      box-shadow: 0 25px 60px rgba(15, 23, 42, 0.25);
     }
 
     .modal-header {
       padding: 18px 22px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid #e2e8f0;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-    .modal-header h2 { font-size: 16px; font-weight: 700; }
+    .modal-header h2 { font-size: 16px; font-weight: 700; color: var(--blue-deep); }
     .modal-close { background: none; border: none; font-size: 22px; color: var(--muted); cursor: pointer; }
     .modal-body { padding: 20px 22px; }
     .modal-footer {
       padding: 14px 22px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid #e2e8f0;
       display: flex;
       justify-content: flex-end;
       gap: 10px;
       background: #f8fafc;
-      border-radius: 0 0 14px 14px;
+      border-radius: 0 0 18px 18px;
     }
 
     .toast {
       position: fixed;
       bottom: 24px;
       right: 24px;
-      background: #0f172a;
+      background: var(--blue-deep);
       color: #fff;
       padding: 12px 18px;
       border-radius: 10px;
       font-size: 13px;
-      font-weight: 500;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(30, 58, 138, 0.3);
       transform: translateY(80px);
       opacity: 0;
       transition: all 0.25s ease;
@@ -857,22 +904,24 @@
     @media (max-width: 1120px) {
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .two-col-grid { grid-template-columns: 1fr; }
+      .form-grid-3 { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 820px) {
       .topbar, .subtabs-bar, .content, .entry-only-wrap { padding-left: 14px; padding-right: 14px; }
       .entry-only-body, .entry-only-header, .entry-only-footer { padding-left: 16px; padding-right: 16px; }
-      .entry-only-body .form-grid { grid-template-columns: 1fr; }
+      .entry-only-header .tag-gold { position: static; margin-top: 4px; }
+      .filled-by-wrap { margin-left: 0; }
+      .form-grid-3 { grid-template-columns: 1fr; }
       .pie-layout { grid-template-columns: 1fr; }
-      .form-grid, .role-cards { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ==================== 1. MANAGER LOGIN SCREEN (HIDDEN BY DEFAULT) ==================== -->
+  <!-- ==================== 1. MANAGER LOGIN SCREEN ==================== -->
   <div id="login-screen" class="login-screen hidden">
-    <div class="login-card">
+    <div class="login-card glass">
       <div class="login-brand">
         <div class="login-logo">👔</div>
         <h1>ចូលប្រើប្រាស់សម្រាប់អ្នកគ្រប់គ្រង</h1>
@@ -884,25 +933,20 @@
           <label for="login-pin">លេខកូដសម្ងាត់អ្នកគ្រប់គ្រង</label>
           <input type="password" id="login-pin" placeholder="••••" autofocus required />
         </div>
-        <div class="login-error" id="login-error">លេខកូដ PIN មិនត្រឹមត្រូវទេ!</div>
-        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 11px;">
-          🔓 ចូលមើល Dashboard
+        <div class="login-error" id="login-error">លេខកូដសម្ងាត់មិនត្រឹមត្រូវទេ!</div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">
+          🔓 ចូលមើលផ្ទាំងគ្រប់គ្រង
         </button>
         <button type="button" class="btn btn-outline" style="width: 100%; padding: 10px; margin-top: 10px;" onclick="goToStaffEntry()">
           ← ត្រឡប់ទៅទម្រង់បញ្ចូលព័ត៌មាន
         </button>
       </form>
-
-      <div class="login-hint">
-        <strong>លេខកូដសម្ងាត់៖</strong> <code>8888</code>
-      </div>
     </div>
   </div>
 
-  <!-- ==================== 2. APP SHELL ==================== -->
+  <!-- ==================== 2. APP CONTAINER ==================== -->
   <div id="app-container" class="hidden">
 
-    <!-- Top Bar -->
     <header class="topbar">
       <div class="topbar-left">
         <div class="topbar-logo">📋</div>
@@ -911,21 +955,20 @@
             កំណត់ត្រាការប្រើប្រាស់សេវា អ.ស.ត.ម.
             <span class="role-badge" id="topbar-role-badge"></span>
           </h1>
-          <p id="topbar-subtitle">ប្រព័ន្ធកំណត់ត្រាការប្រើប្រាស់សេវា អ.ស.ត.ម.</p>
+          <p id="topbar-subtitle">កំណត់ត្រាអតិថិជនសាកសួរព័ត៌មាន</p>
         </div>
       </div>
 
       <div class="topbar-actions">
-        <span class="sync-pill hidden" id="sync-status-pill" title="ស្ថានភាពការរក្សាទុកទិន្នន័យ">
+        <span class="sync-pill hidden" id="sync-status-pill">
           <span class="sync-dot"></span>
           <span id="sync-status-text">Local Storage</span>
         </span>
-        <!-- Manager-only actions -->
         <button class="btn btn-outline hidden" id="btn-sync-settings" onclick="openSyncModal()">
           🔗 ភ្ជាប់ទិន្នន័យ
         </button>
         <button class="btn btn-outline hidden" id="btn-export-csv" onclick="exportCSV()">
-          ⬇️ ទាញយក CSV
+          ⬇️ ទាញយកទិន្នន័យ
         </button>
         <button class="btn btn-primary hidden" id="btn-manager-add" onclick="openModal()">
           ＋ បញ្ចូលអតិថិជនថ្មី
@@ -933,84 +976,111 @@
         <button class="btn btn-outline hidden" id="btn-logout" onclick="logout()">
           🚪 ចាកចេញ
         </button>
-        <!-- Subtle Manager Login link when in Staff Entry mode -->
-        <button class="btn btn-outline btn-sm" id="btn-manager-login" onclick="showManagerLogin()" style="color: var(--muted); font-weight: 500;">
+        <button class="btn btn-outline btn-sm" id="btn-manager-login" onclick="showManagerLogin()">
           🔒 អ្នកគ្រប់គ្រង
         </button>
       </div>
     </header>
 
-    <!-- ========== A. FRONT-DESK DATA ENTRY ONLY VIEW ========== -->
+    <!-- ========== A. FULL-SCREEN STAFF ENTRY FORM ========== -->
     <div id="frontdesk-view" class="entry-only-wrap hidden">
-      <div class="entry-only-card">
+      <div class="entry-only-card glass">
         <div class="entry-only-header">
+          <div class="entry-header-icon">📋</div>
           <div>
-            <h2>📝 ទម្រង់បញ្ចូលព័ត៌មានអតិថិជនថ្មី</h2>
-            <p>សូមបំពេញព័ត៌មានអតិថិជនដែលមកសាកសួរ ឬចុះបញ្ជី។ ទិន្នន័យនឹងបញ្ជូនទៅកាន់ Dashboard អ្នកគ្រប់គ្រងដោយស្វ័យប្រវត្តិ។</p>
+            <h2>ទម្រង់បញ្ចូលព័ត៌មានអតិថិជនសាកសួរព័ត៌មាន</h2>
+            <p>កាលបរិច្ឆេទត្រូវបានកត់ត្រាដោយស្វ័យប្រវត្តិសម្រាប់ថ្ងៃនេះ</p>
           </div>
-          <span class="tag tag-green" id="frontdesk-today-count">បានបញ្ចូលថ្ងៃនេះ: 0</span>
+          <span class="tag tag-gold" id="frontdesk-today-count">បានបញ្ចូលថ្ងៃនេះ: 0</span>
         </div>
 
         <form id="frontdesk-form" onsubmit="submitFrontDeskEntry(event)">
           <div class="entry-only-body">
             <div class="entry-success-banner" id="frontdesk-success">
               <span>✅ បានបញ្ចូលទិន្នន័យអតិថិជនថ្មីដោយជោគជ័យ!</span>
-              <span style="font-size: 12px; font-weight: 500;">អ្នកអាចបន្តបញ្ចូលអតិថិជនបន្ទាប់ទៀត</span>
+              <span style="font-size: 12.5px; font-weight: 500;">អ្នកអាចបន្តបញ្ចូលអតិថិជនបន្ទាប់ទៀត</span>
             </div>
 
-            <div class="form-grid">
-              <div class="form-group">
-                <label for="fd-date">កាលបរិច្ឆេទ *</label>
-                <input type="date" id="fd-date" required />
+            <!-- Section 1: General (Dark Blue 01) -->
+            <div class="section-block">
+              <div class="section-title sec-blue">
+                <div class="section-title-left">
+                  <span class="sec-num blue">01</span>
+                  <span>ព័ត៌មានទូទៅ</span>
+                </div>
+                <div class="filled-by-wrap">
+                  <label for="fd-filled-by">👤 បំពេញដោយ៖</label>
+                  <select id="fd-filled-by" onchange="saveFilledByPreference()">
+                    <option value="">-- ជ្រើសរើសមន្ត្រី --</option>
+                    <option value="មន្ត្រីជួរមុខ ១">មន្ត្រីជួរមុខ ១</option>
+                    <option value="មន្ត្រីជួរមុខ ២">មន្ត្រីជួរមុខ ២</option>
+                    <option value="មន្ត្រីជួរមុខ ៣">មន្ត្រីជួរមុខ ៣</option>
+                    <option value="មន្ត្រីជួរមុខ ៤">មន្ត្រីជួរមុខ ៤</option>
+                  </select>
+                </div>
               </div>
-              <div class="form-group">
-                <label for="fd-time">ម៉ោង</label>
-                <input type="time" id="fd-time" />
+              <div class="form-grid-3">
+                <div class="form-group">
+                  <label for="fd-time">ម៉ោង *</label>
+                  <input type="time" id="fd-time" required />
+                </div>
+                <div class="form-group">
+                  <label for="fd-customer-type">អតិថិជន *</label>
+                  <select id="fd-customer-type" required>
+                    <option value="ថ្មី">ថ្មី</option>
+                    <option value="ធ្លាប់មក">ធ្លាប់មក</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="fd-location">ទីតាំងអាជីវកម្ម</label>
+                  <input type="text" id="fd-location" placeholder="ឧ. ភ្នំពេញ, កណ្ដាល, សៀមរាប..." />
+                </div>
+
+                <div class="form-group">
+                  <label for="fd-rep">ឈ្មោះអតិថិជន *</label>
+                  <input type="text" id="fd-rep" placeholder="ឈ្មោះអ្នកមកទំនាក់ទំនង" required />
+                </div>
+                <div class="form-group">
+                  <label for="fd-phone">លេខទំនាក់ទំនង</label>
+                  <input type="text" id="fd-phone" placeholder="ឧ. 012 345 678" />
+                </div>
+                <div class="form-group">
+                  <label for="fd-channel">ចរន្តប្រើប្រាស់ *</label>
+                  <select id="fd-channel" required>
+                    <option value="មកផ្ទាល់">មកផ្ទាល់</option>
+                    <option value="ទូរសព្ទ">ទូរសព្ទ</option>
+                    <option value="Telegram">Telegram</option>
+                    <option value="Facebook">Facebook</option>
+                    <option value="ប្រើប្រព័ន្ធខ្លួនឯង">ប្រើប្រព័ន្ធខ្លួនឯង</option>
+                  </select>
+                </div>
               </div>
-              <div class="form-group">
-                <label for="fd-customer-type">អតិថិជន *</label>
-                <select id="fd-customer-type" required>
-                  <option value="ថ្មី">ថ្មី</option>
-                  <option value="ធ្លាប់មក">ធ្លាប់មក</option>
-                </select>
+            </div>
+
+            <!-- Section 2: Business (Green 02) -->
+            <div class="section-block">
+              <div class="section-title sec-green">
+                <span class="sec-num green">02</span>
+                <span>ព័ត៌មានអាជីវកម្ម</span>
               </div>
-              <div class="form-group">
-                <label for="fd-service">ប្រើប្រាស់សេវា *</label>
-                <select id="fd-service" required>
-                  <option value="សាកសួរព័ត៌មាន">សាកសួរព័ត៌មាន</option>
-                  <option value="ចុះបញ្ជី">ចុះបញ្ជី</option>
-                  <option value="របៀបប្រើប្រព័ន្ធ">របៀបប្រើប្រព័ន្ធ</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="fd-channel">ចរន្តប្រើប្រាស់ *</label>
-                <select id="fd-channel" required>
-                  <option value="មកផ្ទាល់">មកផ្ទាល់</option>
-                  <option value="ទូរសព្ទ">ទូរសព្ទ</option>
-                  <option value="Telegram">Telegram</option>
-                  <option value="Facebook">Facebook</option>
-                  <option value="ប្រើប្រព័ន្ធខ្លួនឯង">ប្រើប្រព័ន្ធខ្លួនឯង</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="fd-business-type">ប្រភេទអាជីវកម្ម *</label>
-                <input type="text" id="fd-business-type" list="business-type-options" placeholder="ឧ. ផលិតសាប៊ូ, គ្រឿងសម្អាង..." required />
-              </div>
-              <div class="form-group">
-                <label for="fd-business-name">ឈ្មោះអាជីវកម្ម</label>
-                <input type="text" id="fd-business-name" placeholder="ឧ. មិនទាន់មាន ឬឈ្មោះក្រុមហ៊ុន" />
-              </div>
-              <div class="form-group">
-                <label for="fd-rep">ឈ្មោះតំណាង</label>
-                <input type="text" id="fd-rep" placeholder="ឈ្មោះអ្នកមកទំនាក់ទំនង" />
-              </div>
-              <div class="form-group">
-                <label for="fd-phone">ទូរសព្ទ</label>
-                <input type="text" id="fd-phone" placeholder="ឧ. 012 345 678" />
-              </div>
-              <div class="form-group">
-                <label for="fd-referral">ប្រភពណែនាំ</label>
-                <input type="text" id="fd-referral" list="referral-options" placeholder="ឧ. ហ្វេសប៊ុក, វេបសាយ SME..." />
+              <div class="form-grid-3">
+                <div class="form-group">
+                  <label for="fd-business-type">ប្រភេទអាជីវកម្ម *</label>
+                  <input type="text" id="fd-business-type" list="business-type-options" placeholder="ឧ. ផលិតសាប៊ូ, គ្រឿងសម្អាង..." required />
+                </div>
+                <div class="form-group">
+                  <label for="fd-business-name">ឈ្មោះអាជីវកម្ម</label>
+                  <input type="text" id="fd-business-name" placeholder="ឧ. មិនទាន់មាន ឬឈ្មោះក្រុមហ៊ុន" />
+                </div>
+                <div class="form-group">
+                  <label for="fd-referral">ប្រភពណែនាំ</label>
+                  <input type="text" id="fd-referral" list="referral-options" placeholder="ឧ. ហ្វេសប៊ុក, វេបសាយ SME..." />
+                </div>
+
+                <div class="form-group full">
+                  <label for="fd-challenges">បញ្ហាប្រឈម</label>
+                  <textarea id="fd-challenges" rows="4" placeholder="សរសេរលម្អិតអំពីបញ្ហាប្រឈម ឬសំណួររបស់អតិថិជន..."></textarea>
+                </div>
               </div>
             </div>
           </div>
@@ -1041,14 +1111,14 @@
           </button>
         </div>
         <div style="font-size: 12px; color: var(--muted); padding: 8px 0;">
-          <a href="#" onclick="resetDemoData(event)" style="color: var(--brand); text-decoration: none; font-weight: 600;">ស្ដារទិន្នន័យដើមពី Excel</a>
+          <a href="#" onclick="resetDemoData(event)" style="color: var(--blue-primary); text-decoration: none; font-weight: 600;">ស្ដារទិន្នន័យដើមពី Excel</a>
         </div>
       </div>
 
       <main class="content">
         <!-- DASHBOARD -->
         <section id="view-dashboard" class="view active">
-          <div class="filter-bar">
+          <div class="filter-bar glass">
             <div class="filter-group">
               <span class="filter-label">📅 ច្រោះតាមកាលបរិច្ឆេទ៖</span>
               <div class="date-input-wrap">
@@ -1070,41 +1140,41 @@
           </div>
 
           <div class="kpi-grid">
-            <div class="kpi-card">
+            <div class="kpi-card glass">
               <div class="kpi-top">
                 <span class="kpi-title">អតិថិជនសរុប</span>
-                <div class="kpi-icon" style="background: #eff6ff; color: #1d4ed8;">👥</div>
+                <div class="kpi-icon">👥</div>
               </div>
               <div class="kpi-value" id="kpi-total">0</div>
               <div class="kpi-sub" id="kpi-total-sub">-</div>
             </div>
-            <div class="kpi-card">
+            <div class="kpi-card glass">
               <div class="kpi-top">
                 <span class="kpi-title">មកផ្ទាល់</span>
-                <div class="kpi-icon" style="background: #ecfdf5; color: #059669;">🏢</div>
+                <div class="kpi-icon">🏢</div>
               </div>
               <div class="kpi-value" id="kpi-walkin">0</div>
               <div class="kpi-sub" id="kpi-walkin-sub">-</div>
             </div>
-            <div class="kpi-card">
+            <div class="kpi-card glass">
               <div class="kpi-top">
                 <span class="kpi-title">តាមទូរសព្ទ / អនឡាញ</span>
-                <div class="kpi-icon" style="background: #f5f3ff; color: #7c3aed;">📞</div>
+                <div class="kpi-icon">📞</div>
               </div>
               <div class="kpi-value" id="kpi-remote">0</div>
               <div class="kpi-sub" id="kpi-remote-sub">-</div>
             </div>
-            <div class="kpi-card">
+            <div class="kpi-card glass">
               <div class="kpi-top">
-                <span class="kpi-title">សាកសួរព័ត៌មាន</span>
-                <div class="kpi-icon" style="background: #fffbeb; color: #d97706;">💬</div>
+                <span class="kpi-title">អតិថិជនថ្មី</span>
+                <div class="kpi-icon">✨</div>
               </div>
-              <div class="kpi-value" id="kpi-inquiry">0</div>
-              <div class="kpi-sub" id="kpi-inquiry-sub">-</div>
+              <div class="kpi-value" id="kpi-new">0</div>
+              <div class="kpi-sub" id="kpi-new-sub">-</div>
             </div>
           </div>
 
-          <div class="card">
+          <div class="card glass">
             <div class="card-header">
               <div>
                 <div class="card-title">ចំនួនអតិថិជនប្រចាំថ្ងៃ</div>
@@ -1121,7 +1191,7 @@
           </div>
 
           <div class="two-col-grid">
-            <div class="card">
+            <div class="card glass">
               <div class="card-header">
                 <div>
                   <div class="card-title">ប្រភេទអាជីវកម្ម</div>
@@ -1140,7 +1210,7 @@
               </div>
             </div>
 
-            <div class="card">
+            <div class="card glass">
               <div class="card-header">
                 <div>
                   <div class="card-title">ចរន្តប្រើប្រាស់ និងប្រភពណែនាំ</div>
@@ -1166,19 +1236,13 @@
 
         <!-- FULL DATA TABLE -->
         <section id="view-entries" class="view">
-          <div class="card">
+          <div class="card glass">
             <div class="table-toolbar">
               <div class="search-box">
                 <span class="search-icon">🔍</span>
-                <input type="text" id="search-input" placeholder="ស្វែងរក ឈ្មោះអាជីវកម្ម, តំណាង, ទូរសព្ទ, ប្រភេទអាជីវកម្ម..." oninput="renderTable()" />
+                <input type="text" id="search-input" placeholder="ស្វែងរក ឈ្មោះអតិថិជន, អាជីវកម្ម, ទីតាំង, បញ្ហាប្រឈម..." oninput="renderTable()" />
               </div>
               <div class="filter-group">
-                <select class="filter-select" id="table-filter-service" onchange="renderTable()">
-                  <option value="">សេវាទាំងអស់</option>
-                  <option value="សាកសួរព័ត៌មាន">សាកសួរព័ត៌មាន</option>
-                  <option value="ចុះបញ្ជី">ចុះបញ្ជី</option>
-                  <option value="របៀបប្រើប្រព័ន្ធ">របៀបប្រើប្រព័ន្ធ</option>
-                </select>
                 <select class="filter-select" id="table-filter-channel" onchange="renderTable()">
                   <option value="">ចរន្តទាំងអស់</option>
                   <option value="មកផ្ទាល់">មកផ្ទាល់</option>
@@ -1203,13 +1267,15 @@
                     <th>កាលបរិច្ឆេទ</th>
                     <th>ម៉ោង</th>
                     <th>អតិថិជន</th>
-                    <th>ឈ្មោះអាជីវកម្ម</th>
-                    <th>ឈ្មោះតំណាង</th>
-                    <th>ទូរសព្ទ</th>
-                    <th>ប្រភេទអាជីវកម្ម</th>
-                    <th>ប្រើប្រាស់សេវា</th>
+                    <th>ទីតាំង</th>
+                    <th>ឈ្មោះអតិថិជន</th>
+                    <th>លេខទំនាក់ទំនង</th>
                     <th>ចរន្តប្រើប្រាស់</th>
+                    <th>ប្រភេទអាជីវកម្ម</th>
+                    <th>ឈ្មោះអាជីវកម្ម</th>
                     <th>ប្រភពណែនាំ</th>
+                    <th>បញ្ហាប្រឈម</th>
+                    <th>បំពេញដោយ</th>
                     <th style="text-align: center;">សកម្មភាព</th>
                   </tr>
                 </thead>
@@ -1260,14 +1326,10 @@
       <form id="entry-form" onsubmit="saveEntry(event)">
         <div class="modal-body">
           <input type="hidden" id="edit-id" />
-          <div class="form-grid">
+          <div class="form-grid-3">
             <div class="form-group">
-              <label for="f-date">កាលបរិច្ឆេទ *</label>
-              <input type="date" id="f-date" required />
-            </div>
-            <div class="form-group">
-              <label for="f-time">ម៉ោង</label>
-              <input type="time" id="f-time" />
+              <label for="f-time">ម៉ោង *</label>
+              <input type="time" id="f-time" required />
             </div>
             <div class="form-group">
               <label for="f-customer-type">អតិថិជន *</label>
@@ -1277,12 +1339,17 @@
               </select>
             </div>
             <div class="form-group">
-              <label for="f-service">ប្រើប្រាស់សេវា *</label>
-              <select id="f-service" required>
-                <option value="សាកសួរព័ត៌មាន">សាកសួរព័ត៌មាន</option>
-                <option value="ចុះបញ្ជី">ចុះបញ្ជី</option>
-                <option value="របៀបប្រើប្រព័ន្ធ">របៀបប្រើប្រព័ន្ធ</option>
-              </select>
+              <label for="f-location">ទីតាំងអាជីវកម្ម</label>
+              <input type="text" id="f-location" />
+            </div>
+
+            <div class="form-group">
+              <label for="f-rep">ឈ្មោះអតិថិជន *</label>
+              <input type="text" id="f-rep" required />
+            </div>
+            <div class="form-group">
+              <label for="f-phone">លេខទំនាក់ទំនង</label>
+              <input type="text" id="f-phone" />
             </div>
             <div class="form-group">
               <label for="f-channel">ចរន្តប្រើប្រាស់ *</label>
@@ -1294,6 +1361,7 @@
                 <option value="ប្រើប្រព័ន្ធខ្លួនឯង">ប្រើប្រព័ន្ធខ្លួនឯង</option>
               </select>
             </div>
+
             <div class="form-group">
               <label for="f-business-type">ប្រភេទអាជីវកម្ម *</label>
               <input type="text" id="f-business-type" list="business-type-options" required />
@@ -1303,18 +1371,26 @@
               <input type="text" id="f-business-name" />
             </div>
             <div class="form-group">
-              <label for="f-rep">ឈ្មោះតំណាង</label>
-              <input type="text" id="f-rep" />
-            </div>
-            <div class="form-group">
-              <label for="f-phone">ទូរសព្ទ</label>
-              <input type="text" id="f-phone" />
-            </div>
-            <div class="form-group">
               <label for="f-referral">ប្រភពណែនាំ</label>
               <input type="text" id="f-referral" list="referral-options" />
             </div>
+
+            <div class="form-group full">
+              <label for="f-challenges">បញ្ហាប្រឈម</label>
+              <textarea id="f-challenges" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="f-filled-by">បំពេញដោយ</label>
+              <select id="f-filled-by">
+                <option value="">-- មិនបានបញ្ជាក់ --</option>
+                <option value="មន្ត្រីជួរមុខ ១">មន្ត្រីជួរមុខ ១</option>
+                <option value="មន្ត្រីជួរមុខ ២">មន្ត្រីជួរមុខ ២</option>
+                <option value="មន្ត្រីជួរមុខ ៣">មន្ត្រីជួរមុខ ៣</option>
+                <option value="មន្ត្រីជួរមុខ ៤">មន្ត្រីជួរមុខ ៤</option>
+              </select>
+            </div>
           </div>
+          <input type="hidden" id="f-date" />
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline" onclick="closeModal()">បោះបង់</button>
@@ -1324,28 +1400,24 @@
     </div>
   </div>
 
-  <!-- Sync / Google Sheets Connection Modal -->
+  <!-- Sync Modal -->
   <div class="modal-backdrop" id="sync-modal">
     <div class="modal" style="max-width: 560px;">
       <div class="modal-header">
-        <h2>🔗 ការភ្ជាប់ទិន្នន័យរួម (Shared Data / Google Sheets)</h2>
+        <h2>🔗 ការភ្ជាប់ទិន្នន័យរួម</h2>
         <button class="modal-close" onclick="closeSyncModal()">&times;</button>
       </div>
       <div class="modal-body">
-        <p style="font-size: 13px; color: var(--muted); margin-bottom: 14px;">
-          ដើម្បីឱ្យក្រុមសេវាជួរមុខ និងអ្នកគ្រប់គ្រងប្រើប្រាស់ទិន្នន័យរួមគ្នា អ្នកអាច៖
+        <p style="font-size: 13px; color: var(--text-soft); margin-bottom: 14px;">
+          ដើម្បីឱ្យក្រុមសេវាជួរមុខ និងអ្នកគ្រប់គ្រងប្រើប្រាស់ទិន្នន័យរួមគ្នា អ្នកអាចដំណើរការ <code>server.py</code> លើបណ្ដាញរួម ឬភ្ជាប់ Google Apps Script URL ខាងក្រោម៖
         </p>
-        <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; font-size: 12.5px;">
-          <strong>ជម្រើសទី ១ (Office Server):</strong> ដំណើរការ <code>python server.py</code> លើម៉ាស៊ីនណាមួយ រួចបើក <code>http://&lt;IP&gt;:8000</code> លើកុំព្យូទ័រផ្សេងៗ។<br />
-          <strong>ជម្រើសទី ២ (Google Sheets Webhook):</strong> បិទភ្ជាប់ URL របស់ Google Apps Script Web App ខាងក្រោម ដើម្បីរក្សាទុកទិន្នន័យចូល Google Sheet ដោយផ្ទាល់។
-        </div>
         <div class="form-group">
-          <label for="gsheet-url">Google Apps Script Web App URL (ស្រេចចិត្ត)</label>
+          <label for="gsheet-url">Google Apps Script Web App URL</label>
           <input type="url" id="gsheet-url" placeholder="https://script.google.com/macros/s/.../exec" />
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-outline" onclick="clearGSheetUrl()">ផ្ដាច់ Google Sheet</button>
+        <button type="button" class="btn btn-outline" onclick="clearGSheetUrl()">ផ្ដាច់</button>
         <button type="button" class="btn btn-primary" onclick="saveGSheetUrl()">💾 រក្សាទុកការកំណត់</button>
       </div>
     </div>
@@ -1355,36 +1427,36 @@
 
   <script>
     const INITIAL_DATA = [
-      { id: 1, date: '2026-12-02', time: '09:00', customerType: 'ថ្មី', businessName: 'មិនទាន់មាន', rep: 'ខេន ឈី', phone: '015 663356', businessType: 'ផលិតសាប៊ូ', service: 'សាកសួរព័ត៌មាន', channel: 'មកផ្ទាល់', referral: 'មិត្តភក្តិ' },
-      { id: 2, date: '2026-12-04', time: '10:15', customerType: 'ថ្មី', businessName: 'មិនទាន់មាន', rep: 'ឈាន សំណាង', phone: '076 7676787', businessType: 'ផលិតផលសាប៊ូនិងគ្រឿងសំអាង', service: 'សាកសួរព័ត៌មាន', channel: 'មកផ្ទាល់', referral: 'ក្រុមការងារ' },
-      { id: 3, date: '2026-12-07', time: '08:45', customerType: 'ថ្មី', businessName: 'មិនទាន់មាន', rep: 'ម៉ៅ ប៊ុនលាង', phone: '095 232493', businessType: 'ផលិតសាប៊ូ', service: 'សាកសួរព័ត៌មាន', channel: 'មកផ្ទាល់', referral: '' },
-      { id: 4, date: '2026-12-07', time: '10:30', customerType: 'ថ្មី', businessName: 'ខេអេស អាកាស្យាយ ភាលែត', rep: 'ពៅ សុគន្ធា', phone: '017 969696', businessType: 'សិប្បកម្មជីវម៉ាស', service: 'សាកសួរព័ត៌មាន', channel: 'មកផ្ទាល់', referral: 'ក្រសួងឧស្សាហកម្ម' },
-      { id: 5, date: '2026-12-07', time: '14:20', customerType: 'ថ្មី', businessName: '-', rep: 'ភោគ រតនា', phone: '088 5085593', businessType: 'ពាណិជ្ជកម្ម', service: 'សាកសួរព័ត៌មាន', channel: 'មកផ្ទាល់', referral: '' },
-      { id: 6, date: '2026-12-08', time: '09:30', customerType: 'ថ្មី', businessName: 'មិនទាន់មាន', rep: 'អាន ណូរ៉ា', phone: '069 356575', businessType: 'ថែរក្សាសម្ផស្ស', service: 'សាកសួរព័ត៌មាន', channel: 'មកផ្ទាល់', referral: 'ក្រសួងសុខាភិបាល' },
-      { id: 7, date: '2026-12-08', time: '15:00', customerType: 'ថ្មី', businessName: '-', rep: '-', phone: '087 946882', businessType: 'គ្រឿងសម្អាង', service: 'សាកសួរព័ត៌មាន', channel: 'ទូរសព្ទ', referral: 'វេបសាយ SME' },
-      { id: 8, date: '2026-12-09', time: '09:10', customerType: 'ថ្មី', businessName: 'សាប៊ូ KOMA', rep: '-', phone: '089 766300', businessType: 'ផលិតសាប៊ូ', service: 'សាកសួរព័ត៌មាន', channel: 'មកផ្ទាល់', referral: 'ហ្វេសប៊ុក' },
-      { id: 9, date: '2026-12-09', time: '14:00', customerType: 'ថ្មី', businessName: '-', rep: '-', phone: '012 888648', businessType: 'ផលិតផលដែកពត់និងលូ', service: 'សាកសួរព័ត៌មាន', channel: 'ទូរសព្ទ', referral: 'វេបសាយ SME' },
-      { id: 10, date: '2026-12-10', time: '08:50', customerType: 'ថ្មី', businessName: 'Best Consumer Products(Cambodia) Co.LTD', rep: 'គី សុខលី', phone: '085 664490', businessType: 'ផលិតសាប៊ូ', service: 'សាកសួរព័ត៌មាន', channel: 'មកផ្ទាល់', referral: 'ហ្វេសប៊ុកផេក' },
-      { id: 11, date: '2026-12-10', time: '10:40', customerType: 'ថ្មី', businessName: '-', rep: '-', phone: '096 685435', businessType: 'ផលិតផលអំបិល', service: 'សាកសួរព័ត៌មាន', channel: 'ទូរសព្ទ', referral: 'ក្រសួងឧស្សាហកម្ម' },
-      { id: 12, date: '2026-12-10', time: '13:45', customerType: 'ថ្មី', businessName: '-', rep: 'សុឺម តុលា', phone: '087 367272', businessType: 'គ្រឿងសម្អាងនាំចូល', service: 'សាកសួរព័ត៌មាន', channel: 'មកផ្ទាល់', referral: 'ហ្វេសប៊ុកសម្តេចធិបតី' },
-      { id: 13, date: '2026-12-10', time: '15:20', customerType: 'ថ្មី', businessName: '-', rep: '-', phone: '-', businessType: 'ផ្សេងៗ', service: 'ចុះបញ្ជី', channel: 'ប្រើប្រព័ន្ធខ្លួនឯង', referral: 'ចុះបម្រុងនាមករណ៍ទុក' },
-      { id: 14, date: '2026-12-11', time: '11:00', customerType: 'ថ្មី', businessName: '-', rep: 'ចាន់ សុគន្ធ (Agency)', phone: '-', businessType: 'ផ្សេងៗ', service: 'សាកសួរព័ត៌មាន', channel: 'មកផ្ទាល់', referral: 'អនុក្រឹត្យនិងវីដេអូសម្តេចធិបតី' },
-      { id: 15, date: '2026-12-15', time: '09:20', customerType: 'ថ្មី', businessName: '-', rep: 'សួង សុវណ្ណារ៉ា', phone: '012 294343', businessType: 'ហ្វមលាងមុខនិងទឹកប្រទាលកន្ទុយក្រពើ', service: 'សាកសួរព័ត៌មាន', channel: 'មកផ្ទាល់', referral: 'ហ្វេសប៊ុកសម្តេចធិបតី' },
-      { id: 16, date: '2026-12-15', time: '14:15', customerType: 'ថ្មី', businessName: 'SP Trading', rep: '-', phone: '096 6689199', businessType: 'បើកភោជនីយដ្ឋាន', service: 'សាកសួរព័ត៌មាន', channel: 'មកផ្ទាល់', referral: 'មិត្តរួមការងារ' },
-      { id: 17, date: '2026-12-16', time: '09:00', customerType: 'ថ្មី', businessName: 'មិនទាន់មាន', rep: '-', phone: '087 459180', businessType: 'ចុះកម្មសិទ្ធិបញ្ញា', service: 'សាកសួរព័ត៌មាន', channel: 'ទូរសព្ទ', referral: 'ហ្វេសប៊ុក' },
-      { id: 18, date: '2026-12-16', time: '11:10', customerType: 'ថ្មី', businessName: 'មិនទាន់មាន', rep: 'រតនះ', phone: '096 389 9998', businessType: 'ផលិតសាប៊ូ', service: 'សាកសួរព័ត៌មាន', channel: 'ទូរសព្ទ', referral: 'វេបសាយ SME' },
-      { id: 19, date: '2026-12-16', time: '15:30', customerType: 'ថ្មី', businessName: 'សាប៊ូ CTS', rep: '-', phone: '061 657632', businessType: 'ផលិតសាប៊ូ', service: 'សាកសួរព័ត៌មាន', channel: 'ទូរសព្ទ', referral: 'ហ្វេសប៊ុក' }
+      { id: 1, date: '2026-12-02', time: '09:00', customerType: 'ថ្មី', location: '-', businessName: 'មិនទាន់មាន', rep: 'ខេន ឈី', phone: '015 663356', businessType: 'ផលិតសាប៊ូ', channel: 'មកផ្ទាល់', referral: 'មិត្តភក្តិ', challenges: '' },
+      { id: 2, date: '2026-12-04', time: '10:15', customerType: 'ថ្មី', location: '-', businessName: 'មិនទាន់មាន', rep: 'ឈាន សំណាង', phone: '076 7676787', businessType: 'ផលិតផលសាប៊ូនិងគ្រឿងសំអាង', channel: 'មកផ្ទាល់', referral: 'ក្រុមការងារ', challenges: '' },
+      { id: 3, date: '2026-12-07', time: '08:45', customerType: 'ថ្មី', location: '-', businessName: 'មិនទាន់មាន', rep: 'ម៉ៅ ប៊ុនលាង', phone: '095 232493', businessType: 'ផលិតសាប៊ូ', channel: 'មកផ្ទាល់', referral: '', challenges: '' },
+      { id: 4, date: '2026-12-07', time: '10:30', customerType: 'ថ្មី', location: '-', businessName: 'ខេអេស អាកាស្យាយ ភាលែត', rep: 'ពៅ សុគន្ធា', phone: '017 969696', businessType: 'សិប្បកម្មជីវម៉ាស', channel: 'មកផ្ទាល់', referral: 'ក្រសួងឧស្សាហកម្ម', challenges: '' },
+      { id: 5, date: '2026-12-07', time: '14:20', customerType: 'ថ្មី', location: '-', businessName: '-', rep: 'ភោគ រតនា', phone: '088 5085593', businessType: 'ពាណិជ្ជកម្ម', channel: 'មកផ្ទាល់', referral: '', challenges: '' },
+      { id: 6, date: '2026-12-08', time: '09:30', customerType: 'ថ្មី', location: '-', businessName: 'មិនទាន់មាន', rep: 'អាន ណូរ៉ា', phone: '069 356575', businessType: 'ថែរក្សាសម្ផស្ស', channel: 'មកផ្ទាល់', referral: 'ក្រសួងសុខាភិបាល', challenges: '' },
+      { id: 7, date: '2026-12-08', time: '15:00', customerType: 'ថ្មី', location: '-', businessName: '-', rep: '-', phone: '087 946882', businessType: 'គ្រឿងសម្អាង', channel: 'ទូរសព្ទ', referral: 'វេបសាយ SME', challenges: '' },
+      { id: 8, date: '2026-12-09', time: '09:10', customerType: 'ថ្មី', location: '-', businessName: 'សាប៊ូ KOMA', rep: '-', phone: '089 766300', businessType: 'ផលិតសាប៊ូ', channel: 'មកផ្ទាល់', referral: 'ហ្វេសប៊ុក', challenges: '' },
+      { id: 9, date: '2026-12-09', time: '14:00', customerType: 'ថ្មី', location: '-', businessName: '-', rep: '-', phone: '012 888648', businessType: 'ផលិតផលដែកពត់និងលូ', channel: 'ទូរសព្ទ', referral: 'វេបសាយ SME', challenges: '' },
+      { id: 10, date: '2026-12-10', time: '08:50', customerType: 'ថ្មី', location: '-', businessName: 'Best Consumer Products(Cambodia) Co.LTD', rep: 'គី សុខលី', phone: '085 664490', businessType: 'ផលិតសាប៊ូ', channel: 'មកផ្ទាល់', referral: 'ហ្វេសប៊ុកផេក', challenges: '' },
+      { id: 11, date: '2026-12-10', time: '10:40', customerType: 'ថ្មី', location: '-', businessName: '-', rep: '-', phone: '096 685435', businessType: 'ផលិតផលអំបិល', channel: 'ទូរសព្ទ', referral: 'ក្រសួងឧស្សាហកម្ម', challenges: '' },
+      { id: 12, date: '2026-12-10', time: '13:45', customerType: 'ថ្មី', location: '-', businessName: '-', rep: 'សុឺម តុលា', phone: '087 367272', businessType: 'គ្រឿងសម្អាងនាំចូល', channel: 'មកផ្ទាល់', referral: 'ហ្វេសប៊ុកសម្តេចធិបតី', challenges: '' },
+      { id: 13, date: '2026-12-10', time: '15:20', customerType: 'ថ្មី', location: '-', businessName: '-', rep: '-', phone: '-', businessType: 'ផ្សេងៗ', channel: 'ប្រើប្រព័ន្ធខ្លួនឯង', referral: 'ចុះបម្រុងនាមករណ៍ទុក', challenges: '' },
+      { id: 14, date: '2026-12-11', time: '11:00', customerType: 'ថ្មី', location: '-', businessName: '-', rep: 'ចាន់ សុគន្ធ (Agency)', phone: '-', businessType: 'ផ្សេងៗ', channel: 'មកផ្ទាល់', referral: 'អនុក្រឹត្យនិងវីដេអូសម្តេចធិបតី', challenges: '' },
+      { id: 15, date: '2026-12-15', time: '09:20', customerType: 'ថ្មី', location: '-', businessName: '-', rep: 'សួង សុវណ្ណារ៉ា', phone: '012 294343', businessType: 'ហ្វមលាងមុខនិងទឹកប្រទាលកន្ទុយក្រពើ', channel: 'មកផ្ទាល់', referral: 'ហ្វេសប៊ុកសម្តេចធិបតី', challenges: '' },
+      { id: 16, date: '2026-12-15', time: '14:15', customerType: 'ថ្មី', location: '-', businessName: 'SP Trading', rep: '-', phone: '096 6689199', businessType: 'បើកភោជនីយដ្ឋាន', channel: 'មកផ្ទាល់', referral: 'មិត្តរួមការងារ', challenges: '' },
+      { id: 17, date: '2026-12-16', time: '09:00', customerType: 'ថ្មី', location: '-', businessName: 'មិនទាន់មាន', rep: '-', phone: '087 459180', businessType: 'ចុះកម្មសិទ្ធិបញ្ញា', channel: 'ទូរសព្ទ', referral: 'ហ្វេសប៊ុក', challenges: '' },
+      { id: 18, date: '2026-12-16', time: '11:10', customerType: 'ថ្មី', location: '-', businessName: 'មិនទាន់មាន', rep: 'រតនះ', phone: '096 389 9998', businessType: 'ផលិតសាប៊ូ', channel: 'ទូរសព្ទ', referral: 'វេបសាយ SME', challenges: '' },
+      { id: 19, date: '2026-12-16', time: '15:30', customerType: 'ថ្មី', location: '-', businessName: 'សាប៊ូ CTS', rep: '-', phone: '061 657632', businessType: 'ផលិតសាប៊ូ', channel: 'ទូរសព្ទ', referral: 'ហ្វេសប៊ុក', challenges: '' }
     ];
 
-    const STORAGE_KEY = 'crm_walkin_entries_v2';
-    const ROLE_KEY = 'crm_walkin_role_v2';
+    const STORAGE_KEY = 'crm_walkin_entries_v3';
+    const ROLE_KEY = 'crm_walkin_role_v3';
     const GSHEET_KEY = 'crm_walkin_gsheet_url';
-    const ROLE_PINS = { entry: '1111', manager: '8888' };
+    const FILLED_BY_KEY = 'crm_walkin_filled_by';
+    const ROLE_PINS = { manager: '482910' };
 
-    let selectedLoginRole = 'entry';
     let currentRole = null;
     let entries = [];
-    let backendMode = 'local'; // 'server' | 'gsheet' | 'local'
+    let backendMode = 'local';
 
     let trendMode = 'stacked';
     let pieMode = 'soap';
@@ -1393,9 +1465,8 @@
     let businessPieChart = null;
     let channelPieChart = null;
 
-    const COLORS = ['#0891b2', '#2563eb', '#7c3aed', '#059669', '#d97706', '#e11d48', '#4f46e5', '#0d9488', '#ea580c', '#64748b'];
+    const COLORS = ['#2563eb', '#0891b2', '#7c3aed', '#059669', '#d97706', '#e11d48', '#4f46e5', '#0d9488', '#ea580c', '#64748b'];
 
-    // ==================== AUTH & ROLE MANAGEMENT ====================
     function showManagerLogin() {
       document.getElementById('app-container').classList.add('hidden');
       document.getElementById('login-screen').classList.remove('hidden');
@@ -1436,6 +1507,7 @@
       badge.textContent = isManager ? 'អ្នកគ្រប់គ្រង' : 'អ្នកបញ្ចូលព័ត៌មាន';
       badge.className = 'role-badge ' + (isManager ? 'manager' : 'entry');
 
+      document.querySelector('.topbar').classList.toggle('hidden', !isManager);
       document.getElementById('frontdesk-view').classList.toggle('hidden', isManager);
       document.getElementById('manager-view').classList.toggle('hidden', !isManager);
       document.getElementById('sync-status-pill').classList.toggle('hidden', !isManager);
@@ -1456,22 +1528,19 @@
       }
     }
 
-    // ==================== DATA SYNC (SERVER / GSHEET / LOCAL) ====================
     async function loadEntries() {
-      // 1. Try local Python server API if hosted via server.py
       if (window.location.protocol.startsWith('http')) {
         try {
           const res = await fetch('/api/entries', { cache: 'no-store' });
           if (res.ok) {
             entries = await res.json();
             backendMode = 'server';
-            updateSyncBadge('Office Server (Live Sync)');
+            document.getElementById('sync-status-text').textContent = 'បណ្ដាញរួម (Live)';
             return;
           }
         } catch (err) {}
       }
 
-      // 2. Try Google Sheets Web App URL if configured
       const gsheetUrl = localStorage.getItem(GSHEET_KEY);
       if (gsheetUrl) {
         try {
@@ -1481,7 +1550,7 @@
             if (Array.isArray(data)) {
               entries = data;
               backendMode = 'gsheet';
-              updateSyncBadge('Google Sheets (Connected)');
+              document.getElementById('sync-status-text').textContent = 'Google Sheets';
               localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
               return;
             }
@@ -1489,15 +1558,11 @@
         } catch (err) {}
       }
 
-      // 3. Fallback to localStorage
       backendMode = 'local';
-      updateSyncBadge('Local Browser Storage');
+      document.getElementById('sync-status-text').textContent = 'Local Storage';
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          entries = JSON.parse(raw);
-          return;
-        }
+        if (raw) { entries = JSON.parse(raw); return; }
       } catch (e) {}
       entries = JSON.parse(JSON.stringify(INITIAL_DATA));
       localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
@@ -1505,7 +1570,6 @@
 
     async function persistEntries() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-
       if (backendMode === 'server') {
         try {
           await fetch('/api/entries', {
@@ -1514,7 +1578,7 @@
             body: JSON.stringify(entries)
           });
         } catch (err) {
-          showToast('⚠️ មិនអាចផ្ញើទៅ Server បានទេ (រក្សាទុកបណ្ដោះអាសន្ន)');
+          showToast('⚠️ មិនអាចផ្ញើទៅ Server បានទេ');
         }
       } else if (backendMode === 'gsheet') {
         const gsheetUrl = localStorage.getItem(GSHEET_KEY);
@@ -1531,38 +1595,54 @@
       }
     }
 
-    function updateSyncBadge(text) {
-      document.getElementById('sync-status-text').textContent = text;
+    function todayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
     }
 
-    // ==================== FRONT-DESK SUBMISSION ====================
+    function saveFilledByPreference() {
+      const val = document.getElementById('fd-filled-by').value;
+      localStorage.setItem(FILLED_BY_KEY, val);
+    }
+
     function resetFrontDeskForm() {
       document.getElementById('frontdesk-form').reset();
-      const now = new Date();
-      document.getElementById('fd-date').value = now.toISOString().slice(0, 10);
-      document.getElementById('fd-time').value = now.toTimeString().slice(0, 5);
+      document.getElementById('fd-time').value = new Date().toTimeString().slice(0, 5);
+      const savedOfficer = localStorage.getItem(FILLED_BY_KEY) || '';
+      document.getElementById('fd-filled-by').value = savedOfficer;
     }
 
     function updateFrontDeskTodayCount() {
-      const today = new Date().toISOString().slice(0, 10);
+      const today = todayISO();
       const count = entries.filter(e => e.date === today).length;
       document.getElementById('frontdesk-today-count').textContent = `បានបញ្ចូលថ្ងៃនេះ: ${count}`;
     }
 
     async function submitFrontDeskEntry(e) {
       e.preventDefault();
+      const filledBy = document.getElementById('fd-filled-by').value;
+      if (!filledBy) {
+        showToast('⚠️ សូមជ្រើសរើសឈ្មោះមន្ត្រី (បំពេញដោយ) ជាមុនសិន!');
+        document.getElementById('fd-filled-by').focus();
+        return;
+      }
       const payload = {
         id: Date.now(),
-        date: document.getElementById('fd-date').value,
-        time: document.getElementById('fd-time').value,
+        date: todayISO(),
+        time: document.getElementById('fd-time').value || new Date().toTimeString().slice(0, 5),
         customerType: document.getElementById('fd-customer-type').value,
-        service: document.getElementById('fd-service').value,
+        location: document.getElementById('fd-location').value.trim() || '-',
+        rep: document.getElementById('fd-rep').value.trim() || '-',
+        phone: document.getElementById('fd-phone').value.trim() || '-',
         channel: document.getElementById('fd-channel').value,
         businessType: document.getElementById('fd-business-type').value.trim(),
         businessName: document.getElementById('fd-business-name').value.trim() || '-',
-        rep: document.getElementById('fd-rep').value.trim() || '-',
-        phone: document.getElementById('fd-phone').value.trim() || '-',
-        referral: document.getElementById('fd-referral').value.trim()
+        referral: document.getElementById('fd-referral').value.trim(),
+        challenges: document.getElementById('fd-challenges').value.trim(),
+        filledBy: filledBy
       };
 
       entries.push(payload);
@@ -1576,7 +1656,6 @@
       showToast('បានបញ្ជូនទិន្នន័យអតិថិជនថ្មីដោយជោគជ័យ!');
     }
 
-    // ==================== MANAGER DASHBOARD & TABLE ====================
     function isSoapBusiness(businessType) {
       if (!businessType) return false;
       const t = businessType.toLowerCase();
@@ -1663,9 +1742,8 @@
       const total = data.length;
       const walkin = data.filter(e => e.channel === 'មកផ្ទាល់').length;
       const remote = total - walkin;
-      const inquiry = data.filter(e => e.service === 'សាកសួរព័ត៌មាន').length;
-      const reg = data.filter(e => e.service === 'ចុះបញ្ជី').length;
-      const otherSvc = total - inquiry - reg;
+      const newCust = data.filter(e => (e.customerType || 'ថ្មី') === 'ថ្មី').length;
+      const retCust = total - newCust;
 
       const fromVal = document.getElementById('filter-from').value;
       const toVal = document.getElementById('filter-to').value;
@@ -1682,9 +1760,8 @@
       document.getElementById('kpi-remote-sub').textContent =
         `${total ? Math.round((remote / total) * 100) : 0}% (ទូរសព្ទ / អនឡាញ / ខ្លួនឯង)`;
 
-      document.getElementById('kpi-inquiry').textContent = inquiry;
-      document.getElementById('kpi-inquiry-sub').textContent =
-        `ចុះបញ្ជី: ${reg} · ផ្សេងៗ: ${otherSvc}`;
+      document.getElementById('kpi-new').textContent = newCust;
+      document.getElementById('kpi-new-sub').textContent = `ធ្លាប់មក: ${retCust}`;
 
       renderDailyTrendChart(data, fromVal, toVal);
       renderBusinessPieChart(data);
@@ -1749,11 +1826,15 @@
           responsive: true,
           maintainAspectRatio: false,
           plugins: {
-            legend: { position: 'top', align: 'end', labels: { font: { family: "'Kantumruy Pro', 'Inter', sans-serif", size: 12 }, usePointStyle: true, boxWidth: 8 } }
+            legend: {
+              position: 'top',
+              align: 'end',
+              labels: { color: '#334155', font: { family: "'Kantumruy Pro', 'Inter', sans-serif", size: 12 }, usePointStyle: true, boxWidth: 8 }
+            }
           },
           scales: {
-            x: { stacked: trendMode === 'stacked', grid: { display: false } },
-            y: { stacked: trendMode === 'stacked', beginAtZero: true, ticks: { stepSize: 1, precision: 0 }, grid: { color: '#f1f5f9' } }
+            x: { stacked: trendMode === 'stacked', grid: { display: false }, ticks: { color: '#475569' } },
+            y: { stacked: trendMode === 'stacked', beginAtZero: true, ticks: { stepSize: 1, precision: 0, color: '#475569' }, grid: { color: '#e2e8f0' } }
           }
         }
       });
@@ -1765,7 +1846,7 @@
         const soapCount = data.filter(e => isSoapBusiness(e.businessType)).length;
         labels = ['ផលិតសាប៊ូ', 'មិនមែនសាប៊ូ / អាជីវកម្មផ្សេងៗ'];
         values = [soapCount, data.length - soapCount];
-        colors = ['#0891b2', '#64748b'];
+        colors = ['#2563eb', '#94a3b8'];
       } else {
         const counts = {};
         data.forEach(e => { const k = (e.businessType || 'មិនបានបញ្ជាក់').trim(); counts[k] = (counts[k] || 0) + 1; });
@@ -1778,7 +1859,7 @@
       if (businessPieChart) businessPieChart.destroy();
       businessPieChart = new Chart(document.getElementById('businessPieChart').getContext('2d'), {
         type: 'doughnut',
-        data: { labels, datasets: [{ data: values, backgroundColor: colors, borderWidth: 2, borderColor: '#fff' }] },
+        data: { labels, datasets: [{ data: values, backgroundColor: colors, borderWidth: 2, borderColor: '#ffffff' }] },
         options: { responsive: true, maintainAspectRatio: false, cutout: '58%', plugins: { legend: { display: false } } }
       });
 
@@ -1805,12 +1886,12 @@
         data.forEach(e => { const k = (e.channel || 'ផ្សេងៗ').trim(); counts[k] = (counts[k] || 0) + 1; });
         const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
         const labels = sorted.map(s => s[0]), values = sorted.map(s => s[1]);
-        const colors = ['#2563eb', '#7c3aed', '#059669', '#d97706', '#0891b2'];
+        const colors = ['#2563eb', '#0891b2', '#059669', '#7c3aed', '#d97706'];
 
         if (channelPieChart) channelPieChart.destroy();
         channelPieChart = new Chart(document.getElementById('channelPieChart').getContext('2d'), {
           type: 'doughnut',
-          data: { labels, datasets: [{ data: values, backgroundColor: colors.slice(0, labels.length), borderWidth: 2, borderColor: '#fff' }] },
+          data: { labels, datasets: [{ data: values, backgroundColor: colors.slice(0, labels.length), borderWidth: 2, borderColor: '#ffffff' }] },
           options: { responsive: true, maintainAspectRatio: false, cutout: '58%', plugins: { legend: { display: false } } }
         });
 
@@ -1834,7 +1915,7 @@
           ? '<div class="empty-state">គ្មានទិន្នន័យ</div>'
           : sorted.map(([name, val]) => `
               <div>
-                <div class="bar-row-top"><span style="font-weight:500;">${name}</span><span style="font-weight:700;font-family:'Inter',sans-serif;">${val}</span></div>
+                <div class="bar-row-top"><span style="font-weight:500;color:var(--text);">${name}</span><span style="font-weight:700;color:var(--blue-deep);font-family:'Inter',sans-serif;">${val}</span></div>
                 <div class="bar-track"><div class="bar-fill" style="width:${Math.round((val / maxVal) * 100)}%"></div></div>
               </div>
             `).join('');
@@ -1843,17 +1924,15 @@
 
     function renderTable() {
       const q = (document.getElementById('search-input').value || '').toLowerCase().trim();
-      const fService = document.getElementById('table-filter-service').value;
       const fChannel = document.getElementById('table-filter-channel').value;
       const fSoap = document.getElementById('table-filter-soap').value;
 
       const filtered = entries.filter(e => {
-        if (fService && e.service !== fService) return false;
         if (fChannel && e.channel !== fChannel) return false;
         if (fSoap === 'soap' && !isSoapBusiness(e.businessType)) return false;
         if (fSoap === 'non-soap' && isSoapBusiness(e.businessType)) return false;
         if (q) {
-          const hay = [e.date, e.businessName, e.rep, e.phone, e.businessType, e.service, e.channel, e.referral].join(' ').toLowerCase();
+          const hay = [e.date, e.location, e.businessName, e.rep, e.phone, e.businessType, e.channel, e.referral, e.challenges].join(' ').toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -1862,27 +1941,28 @@
       document.getElementById('total-count-badge').textContent = entries.length;
       const tbody = document.getElementById('entries-tbody');
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="12" class="empty-state">មិនមានទិន្នន័យត្រូវនឹងការស្វែងរកឡើយ</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="14" class="empty-state">មិនមានទិន្នន័យត្រូវនឹងការស្វែងរកឡើយ</td></tr>`;
         return;
       }
 
       tbody.innerHTML = filtered.map((e, idx) => {
         const soap = isSoapBusiness(e.businessType);
         const channelTag = e.channel === 'មកផ្ទាល់' ? 'tag-green' : (e.channel === 'ទូរសព្ទ' ? 'tag-purple' : 'tag-slate');
-        const serviceTag = e.service === 'ចុះបញ្ជី' ? 'tag-blue' : 'tag-amber';
         return `
           <tr>
             <td style="font-family:'Inter',sans-serif;color:var(--muted);font-weight:600;">${idx + 1}</td>
             <td style="font-family:'Inter',sans-serif;white-space:nowrap;font-weight:500;">${formatDateKH(e.date)}</td>
             <td style="font-family:'Inter',sans-serif;color:var(--muted);">${e.time || '-'}</td>
             <td><span class="tag tag-slate">${e.customerType || 'ថ្មី'}</span></td>
-            <td style="font-weight:500;">${escapeHtml(e.businessName || '-')}</td>
-            <td>${escapeHtml(e.rep || '-')}</td>
+            <td>${escapeHtml(e.location || '-')}</td>
+            <td style="font-weight:600;color:var(--text);">${escapeHtml(e.rep || '-')}</td>
             <td style="font-family:'Inter',sans-serif;white-space:nowrap;">${escapeHtml(e.phone || '-')}</td>
-            <td><span class="tag ${soap ? 'tag-soap' : 'tag-slate'}">${escapeHtml(e.businessType || '-')}</span></td>
-            <td><span class="tag ${serviceTag}">${escapeHtml(e.service || '-')}</span></td>
             <td><span class="tag ${channelTag}">${escapeHtml(e.channel || '-')}</span></td>
+            <td><span class="tag ${soap ? 'tag-soap' : 'tag-slate'}">${escapeHtml(e.businessType || '-')}</span></td>
+            <td>${escapeHtml(e.businessName || '-')}</td>
             <td>${escapeHtml(e.referral || '-')}</td>
+            <td style="max-width:240px;white-space:normal;">${escapeHtml(e.challenges || '-')}</td>
+            <td>${escapeHtml(e.filledBy || '-')}</td>
             <td style="white-space:nowrap;text-align:center;">
               <button class="btn btn-edit-ghost btn-sm" onclick="editEntry(${e.id})" title="កែសម្រួល">✏️</button>
               <button class="btn btn-danger-ghost btn-sm" onclick="deleteEntry(${e.id})" title="លុប">🗑️</button>
@@ -1904,19 +1984,20 @@
         document.getElementById('f-date').value = entry.date;
         document.getElementById('f-time').value = entry.time || '';
         document.getElementById('f-customer-type').value = entry.customerType || 'ថ្មី';
-        document.getElementById('f-service').value = entry.service || 'សាកសួរព័ត៌មាន';
+        document.getElementById('f-location').value = entry.location || '';
+        document.getElementById('f-rep').value = entry.rep || '';
+        document.getElementById('f-phone').value = entry.phone || '';
         document.getElementById('f-channel').value = entry.channel || 'មកផ្ទាល់';
         document.getElementById('f-business-type').value = entry.businessType || '';
         document.getElementById('f-business-name').value = entry.businessName || '';
-        document.getElementById('f-rep').value = entry.rep || '';
-        document.getElementById('f-phone').value = entry.phone || '';
         document.getElementById('f-referral').value = entry.referral || '';
+        document.getElementById('f-challenges').value = entry.challenges || '';
+        document.getElementById('f-filled-by').value = entry.filledBy || '';
       } else {
         document.getElementById('modal-title').textContent = 'បញ្ចូលកំណត់ត្រាអតិថិជនថ្មី';
         document.getElementById('edit-id').value = '';
-        const now = new Date();
-        document.getElementById('f-date').value = now.toISOString().slice(0, 10);
-        document.getElementById('f-time').value = now.toTimeString().slice(0, 5);
+        document.getElementById('f-date').value = todayISO();
+        document.getElementById('f-time').value = new Date().toTimeString().slice(0, 5);
       }
       document.getElementById('entry-modal').classList.add('open');
     }
@@ -1928,16 +2009,18 @@
       const editId = document.getElementById('edit-id').value;
       const payload = {
         id: editId ? Number(editId) : Date.now(),
-        date: document.getElementById('f-date').value,
+        date: document.getElementById('f-date').value || todayISO(),
         time: document.getElementById('f-time').value,
         customerType: document.getElementById('f-customer-type').value,
-        service: document.getElementById('f-service').value,
+        location: document.getElementById('f-location').value.trim() || '-',
+        rep: document.getElementById('f-rep').value.trim() || '-',
+        phone: document.getElementById('f-phone').value.trim() || '-',
         channel: document.getElementById('f-channel').value,
         businessType: document.getElementById('f-business-type').value.trim(),
         businessName: document.getElementById('f-business-name').value.trim() || '-',
-        rep: document.getElementById('f-rep').value.trim() || '-',
-        phone: document.getElementById('f-phone').value.trim() || '-',
-        referral: document.getElementById('f-referral').value.trim()
+        referral: document.getElementById('f-referral').value.trim(),
+        challenges: document.getElementById('f-challenges').value.trim(),
+        filledBy: document.getElementById('f-filled-by').value
       };
 
       if (editId) {
@@ -1984,22 +2067,21 @@
     }
 
     function exportCSV() {
-      const headers = ['ល.រ.', 'កាលបរិច្ឆេទ', 'ម៉ោង', 'អតិថិជន', 'ឈ្មោះអាជីវកម្ម', 'ឈ្មោះតំណាង', 'ទូរសព្ទ', 'ប្រភេទអាជីវកម្ម', 'ប្រើប្រាស់សេវា', 'ចរន្តប្រើប្រាស់', 'ប្រភពណែនាំ'];
+      const headers = ['ល.រ.', 'កាលបរិច្ឆេទ', 'ម៉ោង', 'អតិថិជន', 'ទីតាំងអាជីវកម្ម', 'ឈ្មោះអតិថិជន', 'លេខទំនាក់ទំនង', 'ចរន្តប្រើប្រាស់', 'ប្រភេទអាជីវកម្ម', 'ឈ្មោះអាជីវកម្ម', 'ប្រភពណែនាំ', 'បញ្ហាប្រឈម', 'បំពេញដោយ'];
       const rows = entries.map((e, i) => [
-        i + 1, e.date, e.time, e.customerType, e.businessName, e.rep, e.phone, e.businessType, e.service, e.channel, e.referral
+        i + 1, e.date, e.time, e.customerType, e.location, e.rep, e.phone, e.channel, e.businessType, e.businessName, e.referral, e.challenges, e.filledBy
       ].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
       const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `CRM-Customer-Walkin-${new Date().toISOString().slice(0,10)}.csv`;
+      a.download = `CRM-Walkin-${todayISO()}.csv`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('បានទាញយកឯកសារ CSV ដោយជោគជ័យ');
+      showToast('បានទាញយកឯកសារទិន្នន័យដោយជោគជ័យ');
     }
 
-    // Sync Modal
     function openSyncModal() {
       document.getElementById('gsheet-url').value = localStorage.getItem(GSHEET_KEY) || '';
       document.getElementById('sync-modal').classList.add('open');
@@ -2013,7 +2095,7 @@
         await loadEntries();
         applyDatePreset('all');
         renderTable();
-        showToast('បានភ្ជាប់ Google Sheet URL!');
+        showToast('បានភ្ជាប់ Google Sheet!');
       }
     }
     async function clearGSheetUrl() {
@@ -2027,7 +2109,6 @@
     document.getElementById('entry-modal').addEventListener('click', e => { if (e.target.id === 'entry-modal') closeModal(); });
     document.getElementById('sync-modal').addEventListener('click', e => { if (e.target.id === 'sync-modal') closeSyncModal(); });
 
-    // Auto-open Staff Entry directly by default; ?role=manager prompts Manager PIN
     (function init() {
       const params = new URLSearchParams(window.location.search);
       const savedRole = sessionStorage.getItem(ROLE_KEY);
@@ -2040,7 +2121,6 @@
         showManagerLogin();
         return;
       }
-      // Default: direct into full-screen Staff Entry form with zero extra UI
       enterApp('entry');
     })();
   </script>
