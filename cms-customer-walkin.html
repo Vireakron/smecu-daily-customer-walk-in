@@ -1451,7 +1451,7 @@
     const STORAGE_KEY = 'crm_walkin_entries_v3';
     const ROLE_KEY = 'crm_walkin_role_v3';
     const GSHEET_KEY = 'crm_walkin_gsheet_url';
-    const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyjemtCkLvIzY_Tx-jkggsVJEbjBgZtI32SclPcUkqFrySpHUauil56R0ABmXrKcuZcSQ/exec';
+    const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyo8FNmsirnvUgUvryf0uvN-pXzYT8MBSEarzAX074-OjVtmj7KZoMJ9mHpK_KT_Qay/exec';
     const FILLED_BY_KEY = 'crm_walkin_filled_by';
     const ROLE_PINS = { manager: '482910' };
 
@@ -1593,10 +1593,12 @@
             await fetch(gsheetUrl, {
               method: 'POST',
               mode: 'no-cors',
-              headers: { 'Content-Type': 'application/json' },
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
               body: JSON.stringify({ action: 'syncAll', entries })
             });
-          } catch (err) {}
+          } catch (err) {
+            showToast('⚠️ មិនអាចផ្ញើទៅ Google Sheet បានទេ');
+          }
         }
       }
     }
@@ -2101,7 +2103,11 @@
         await loadEntries();
         applyDatePreset('all');
         renderTable();
-        showToast('បានភ្ជាប់ Google Sheet!');
+        if (backendMode === 'gsheet') {
+          showToast('បានភ្ជាប់ Google Sheet!');
+        } else {
+          showToast('⚠️ មិនអាចភ្ជាប់ Google Sheet បានទេ — សូមពិនិត្យសិទ្ធិ Deploy (Who has access: Anyone)');
+        }
       }
     }
     async function clearGSheetUrl() {
