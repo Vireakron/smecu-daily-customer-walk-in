@@ -10,15 +10,14 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --blue-deep: #1e3a8a;
-      --blue-primary: #2563eb;
-      --blue-soft: #eff6ff;
-      --blue-tint: #dbeafe;
-      --blue-dim: rgba(37, 99, 235, 0.16);
-      --glass-bg: rgba(255, 255, 255, 0.82);
-      --glass-bg-strong: rgba(255, 255, 255, 0.96);
-      --glass-border: rgba(37, 99, 235, 0.16);
-      --glass-input: rgba(248, 250, 252, 0.92);
+      --bg-60: #F4F7FA;
+      --navy-30: #12355B;
+      --navy-30-light: #1a4778;
+      --gold-10: #F0B429;
+      --gold-10-deep: #D49617;
+      --gold-10-soft: rgba(240, 180, 41, 0.14);
+      --glass-bg: rgba(255, 255, 255, 0.36);
+      --glass-border: rgba(255, 255, 255, 0.78);
       --text: #0f172a;
       --text-soft: #334155;
       --muted: #64748b;
@@ -32,11 +31,11 @@
     body {
       font-family: 'Kantumruy Pro', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background:
-        radial-gradient(circle at 10% 18%, rgba(37, 99, 235, 0.24), transparent 36%),
-        radial-gradient(circle at 88% 22%, rgba(56, 189, 248, 0.24), transparent 34%),
-        radial-gradient(circle at 75% 86%, rgba(30, 64, 175, 0.20), transparent 40%),
-        radial-gradient(circle at 18% 82%, rgba(147, 197, 253, 0.35), transparent 38%),
-        linear-gradient(145deg, #f8fbff 0%, #eaf2ff 50%, #dbeafe 100%);
+        radial-gradient(circle at 12% 18%, rgba(18, 53, 91, 0.22), transparent 36%),
+        radial-gradient(circle at 86% 24%, rgba(59, 130, 246, 0.18), transparent 34%),
+        radial-gradient(circle at 82% 84%, rgba(240, 180, 41, 0.18), transparent 38%),
+        radial-gradient(circle at 18% 82%, rgba(18, 53, 91, 0.16), transparent 36%),
+        var(--bg-60);
       background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
@@ -44,17 +43,17 @@
       line-height: 1.5;
     }
 
-    /* Liquid Glass Utility (White & Blue) */
+    /* Liquid Glass Utility (Translucent Frosted Glass) */
     .glass {
-      background: rgba(255, 255, 255, 0.56);
-      backdrop-filter: blur(28px) saturate(185%);
-      -webkit-backdrop-filter: blur(28px) saturate(185%);
-      border: 1px solid rgba(255, 255, 255, 0.82);
+      background: var(--glass-bg);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid var(--glass-border);
       box-shadow:
-        0 18px 45px rgba(30, 58, 138, 0.11),
-        0 2px 10px rgba(30, 58, 138, 0.05),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
-        inset 0 -1px 0 rgba(37, 99, 235, 0.08);
+        0 18px 46px rgba(18, 53, 91, 0.11),
+        0 2px 10px rgba(18, 53, 91, 0.05),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.35);
     }
 
     /* ==================== LOGIN SCREEN ==================== */
@@ -79,17 +78,17 @@
       width: 58px;
       height: 58px;
       border-radius: 16px;
-      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-      color: #ffffff;
+      background: linear-gradient(135deg, var(--gold-10), var(--gold-10-deep));
+      color: var(--navy-30);
       font-size: 26px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 14px;
-      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.28);
+      box-shadow: 0 8px 24px rgba(240, 180, 41, 0.3);
     }
 
-    .login-brand h1 { font-size: 19px; font-weight: 700; color: var(--text); }
+    .login-brand h1 { font-size: 19px; font-weight: 700; color: var(--navy-30); }
     .login-brand p { font-size: 13px; color: var(--muted); margin-top: 4px; }
 
     .pin-group { margin-bottom: 18px; }
@@ -98,7 +97,7 @@
       font-size: 13px;
       font-weight: 600;
       margin-bottom: 8px;
-      color: var(--blue-deep);
+      color: var(--navy-30);
     }
 
     .pin-group input {
@@ -115,15 +114,15 @@
       outline: none;
     }
     .pin-group input:focus {
-      border-color: var(--blue-primary);
-      box-shadow: 0 0 0 3px var(--blue-dim);
+      border-color: var(--navy-30);
+      box-shadow: 0 0 0 3px rgba(18, 53, 91, 0.14);
     }
 
     .login-hint {
       margin-top: 16px;
       padding: 11px 14px;
-      background: var(--blue-soft);
-      border: 1px dashed #93c5fd;
+      background: var(--bg-60);
+      border: 1px dashed rgba(18, 53, 91, 0.25);
       border-radius: 10px;
       font-size: 12px;
       color: var(--text-soft);
@@ -139,12 +138,10 @@
       display: none;
     }
 
-    /* ==================== TOP NAVBAR ==================== */
+    /* ==================== TOP NAVBAR (30% #12355B) ==================== */
     .topbar {
-      background: linear-gradient(135deg, rgba(15, 37, 87, 0.90) 0%, rgba(30, 58, 138, 0.86) 100%);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+      background: var(--navy-30);
+      border-bottom: 2px solid var(--gold-10);
       padding: 12px 28px;
       display: flex;
       align-items: center;
@@ -153,7 +150,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      box-shadow: 0 4px 16px rgba(15, 37, 87, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      box-shadow: 0 4px 16px rgba(18, 53, 91, 0.2);
     }
 
     .topbar-left { display: flex; align-items: center; gap: 12px; }
@@ -191,8 +188,8 @@
       border-radius: 999px;
     }
     .role-badge.manager {
-      background: #ffffff;
-      color: var(--blue-deep);
+      background: var(--gold-10);
+      color: var(--navy-30);
     }
     .role-badge.entry {
       background: rgba(255, 255, 255, 0.2);
@@ -233,43 +230,47 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      background: var(--navy-30);
       color: #ffffff;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(18, 53, 91, 0.22);
     }
     .btn-primary:hover {
-      background: linear-gradient(135deg, #1d4ed8, #1e40af);
+      background: var(--navy-30-light);
       transform: translateY(-1px);
+    }
+    .btn-primary .cta-check {
+      color: var(--gold-10);
+      font-weight: 700;
     }
 
     .btn-outline {
       background: #ffffff;
-      color: var(--text-soft);
+      color: var(--navy-30);
       border-color: #cbd5e1;
     }
     .btn-outline:hover {
-      background: var(--blue-soft);
-      border-color: #93c5fd;
-      color: var(--blue-deep);
+      background: var(--bg-60);
+      border-color: var(--navy-30);
     }
 
     .topbar .btn-outline {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.12);
       color: #ffffff;
       border-color: rgba(255, 255, 255, 0.28);
     }
     .topbar .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.22);
       color: #ffffff;
     }
 
     .topbar .btn-primary {
-      background: #ffffff;
-      color: var(--blue-deep);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+      background: var(--gold-10);
+      color: var(--navy-30);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
     }
     .topbar .btn-primary:hover {
-      background: #eff6ff;
+      background: var(--gold-10-deep);
     }
 
     .btn-sm { padding: 6px 11px; font-size: 12px; }
@@ -277,8 +278,8 @@
     .btn-danger-ghost { background: transparent; color: var(--danger); padding: 5px 8px; }
     .btn-danger-ghost:hover { background: #fef2f2; }
 
-    .btn-edit-ghost { background: transparent; color: var(--blue-primary); padding: 5px 8px; }
-    .btn-edit-ghost:hover { background: var(--blue-soft); }
+    .btn-edit-ghost { background: transparent; color: var(--navy-30); padding: 5px 8px; }
+    .btn-edit-ghost:hover { background: var(--bg-60); }
 
     /* ==================== CENTERED STAFF ENTRY CARD ==================== */
     .entry-only-wrap {
@@ -301,30 +302,22 @@
     }
 
     .entry-only-header {
-      background: linear-gradient(135deg, rgba(15, 37, 87, 0.92) 0%, rgba(30, 58, 138, 0.88) 100%);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      padding: 28px 32px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+      background: linear-gradient(135deg, rgba(15, 44, 77, 0.84) 0%, rgba(18, 53, 91, 0.80) 60%, rgba(26, 71, 120, 0.78) 100%);
+      backdrop-filter: blur(24px) saturate(175%);
+      -webkit-backdrop-filter: blur(24px) saturate(175%);
+      padding: 26px 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 10px;
+      gap: 8px;
       position: relative;
     }
 
     .entry-header-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
+      display: none;
     }
 
     .entry-only-header h2 {
@@ -343,22 +336,32 @@
       position: absolute;
       top: 18px;
       right: 22px;
-      background: rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.1);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       padding: 5px 12px;
       font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-10);
+      display: inline-block;
     }
 
     .filled-by-wrap {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: #f8fafc;
+      background: var(--bg-60);
       border: 1px solid #cbd5e1;
       border-radius: 10px;
-      padding: 5px 12px;
+      padding: 6px 12px;
       font-size: 13px;
       color: var(--text-soft);
       margin-left: auto;
@@ -366,26 +369,22 @@
 
     .filled-by-wrap label {
       font-weight: 600;
-      color: #0f2557;
+      color: var(--navy-30);
       white-space: nowrap;
       font-size: 13px;
     }
 
-    .filled-by-wrap select {
+    .filled-by-wrap input {
       background: transparent;
       border: none;
-      color: #0f172a;
+      color: var(--text);
       font-family: inherit;
       font-size: 13px;
       font-weight: 600;
       outline: none;
-      cursor: pointer;
-      padding-right: 4px;
-    }
-
-    .filled-by-wrap select option {
-      background: #ffffff;
-      color: #0f172a;
+      width: 175px;
+      line-height: 1.7;
+      padding: 2px 4px;
     }
 
     .entry-only-body {
@@ -397,15 +396,15 @@
     }
 
     .section-block {
-      background: rgba(255, 255, 255, 0.58);
-      backdrop-filter: blur(22px) saturate(170%);
-      -webkit-backdrop-filter: blur(22px) saturate(170%);
-      border: 1px solid rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.38);
+      backdrop-filter: blur(22px) saturate(175%);
+      -webkit-backdrop-filter: blur(22px) saturate(175%);
+      border: 1px solid rgba(255, 255, 255, 0.82);
       border-radius: 18px;
       padding: 26px 28px;
       box-shadow:
-        0 8px 28px rgba(30, 58, 138, 0.06),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+        0 8px 28px rgba(18, 53, 91, 0.05),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.92);
     }
 
     .section-title {
@@ -427,8 +426,8 @@
       gap: 12px;
     }
 
-    .section-title.sec-blue { color: #0f2557; }
-    .section-title.sec-green { color: #047857; }
+    .section-title.sec-blue { color: var(--navy-30); }
+    .section-title.sec-green { color: var(--navy-30); }
 
     .sec-num {
       width: 32px;
@@ -442,19 +441,27 @@
       font-weight: 700;
       flex-shrink: 0;
     }
+
     .sec-num.blue {
-      background: #0f2557;
-      color: #ffffff;
+      background: var(--navy-30);
+      color: var(--gold-10);
     }
     .sec-num.green {
-      background: #059669;
+      background: var(--navy-30);
       color: #ffffff;
     }
 
     .form-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 22px 26px;
+      gap: 20px 24px;
+    }
+
+    .form-grid-2 {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px 24px;
     }
 
     .form-group {
@@ -470,21 +477,24 @@
     .form-group label {
       font-size: 13px;
       font-weight: 600;
-      color: var(--text-soft);
+      color: var(--navy-30);
     }
 
+    /* Extra line-height + bottom padding prevents Khmer subscript clipping inside inputs & selects */
     .form-group input,
     .form-group select,
     .form-group textarea {
-      padding: 12px 14px;
-      border: 1px solid rgba(148, 163, 184, 0.42);
-      border-radius: 12px;
+      padding: 9px 14px 12px;
+      min-height: 48px;
+      line-height: 1.85;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 11px;
       font-family: inherit;
       font-size: 14.5px;
       color: var(--text);
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.55);
       backdrop-filter: blur(10px);
-      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
+      box-shadow: 0 1px 3px rgba(18, 53, 91, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
       outline: none;
       transition: all 0.16s ease;
     }
@@ -508,8 +518,8 @@
     .form-group input:focus,
     .form-group select:focus,
     .form-group textarea:focus {
-      border-color: var(--blue-primary);
-      box-shadow: 0 0 0 3px var(--blue-dim);
+      border-color: var(--navy-30);
+      box-shadow: 0 0 0 3px rgba(18, 53, 91, 0.12);
       background: #ffffff;
     }
 
@@ -529,10 +539,10 @@
 
     .entry-only-footer {
       padding: 18px 32px;
-      background: rgba(255, 255, 255, 0.52);
+      background: rgba(255, 255, 255, 0.28);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border-top: 1px solid rgba(255, 255, 255, 0.8);
+      border-top: 1px solid rgba(255, 255, 255, 0.72);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -581,7 +591,7 @@
       transition: all 0.15s;
     }
     .subtab:hover { color: var(--text); }
-    .subtab.active { color: var(--blue-primary); border-bottom-color: var(--blue-primary); }
+    .subtab.active { color: var(--navy-30); border-bottom-color: var(--gold-10); }
 
     .count-badge {
       background: #e2e8f0;
@@ -592,8 +602,8 @@
       font-weight: 700;
     }
     .subtab.active .count-badge {
-      background: var(--blue-tint);
-      color: var(--blue-deep);
+      background: var(--gold-10-soft);
+      color: var(--navy-30);
     }
 
     .content {
@@ -618,7 +628,7 @@
     }
 
     .filter-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .filter-label { font-size: 13px; font-weight: 600; color: var(--blue-deep); }
+    .filter-label { font-size: 13px; font-weight: 600; color: var(--navy-30); }
 
     .date-input-wrap {
       display: inline-flex;
@@ -652,11 +662,11 @@
       cursor: pointer;
       font-family: inherit;
     }
-    .preset-pill:hover { border-color: var(--blue-primary); color: var(--blue-primary); }
+    .preset-pill:hover { border-color: var(--navy-30); color: var(--navy-30); }
     .preset-pill.active {
-      background: var(--blue-primary);
+      background: var(--navy-30);
       color: #ffffff;
-      border-color: var(--blue-primary);
+      border-color: var(--navy-30);
     }
 
     .kpi-grid {
@@ -679,10 +689,10 @@
     .kpi-icon {
       width: 36px; height: 36px; border-radius: 10px;
       display: flex; align-items: center; justify-content: center; font-size: 17px;
-      background: var(--blue-soft);
-      border: 1px solid var(--blue-tint);
+      background: var(--gold-10-soft);
+      border: 1px solid rgba(240, 180, 41, 0.35);
     }
-    .kpi-value { font-size: 30px; font-weight: 700; font-family: 'Inter', 'Kantumruy Pro', sans-serif; color: var(--blue-deep); line-height: 1.1; }
+    .kpi-value { font-size: 30px; font-weight: 700; font-family: 'Inter', 'Kantumruy Pro', sans-serif; color: var(--navy-30); line-height: 1.1; }
     .kpi-sub { font-size: 12px; color: var(--muted); }
 
     .card {
@@ -765,14 +775,14 @@
     }
     .toggle-btn.active {
       background: #ffffff;
-      color: var(--blue-primary);
+      color: var(--navy-30);
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
 
     .bar-list { display: flex; flex-direction: column; gap: 11px; }
     .bar-row-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
     .bar-track { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2563eb, #60a5fa); }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--navy-30), var(--gold-10)); }
 
     /* Table */
     .table-toolbar {
@@ -796,7 +806,7 @@
       background: #ffffff;
       color: var(--text);
     }
-    .search-box input:focus { border-color: var(--blue-primary); }
+    .search-box input:focus { border-color: var(--navy-30); }
     .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); }
 
     .filter-select {
@@ -814,8 +824,8 @@
 
     .table-wrap { overflow-x: auto; border: 1px solid #cbd5e1; border-radius: 12px; background: #ffffff; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 1180px; }
-    thead { background: var(--blue-soft); border-bottom: 1px solid var(--blue-tint); }
-    th { text-align: left; padding: 12px 12px; font-weight: 700; color: var(--blue-deep); white-space: nowrap; font-size: 12.5px; }
+    thead { background: var(--bg-60); border-bottom: 1px solid #cbd5e1; }
+    th { text-align: left; padding: 12px 12px; font-weight: 700; color: var(--navy-30); white-space: nowrap; font-size: 12.5px; }
     td { padding: 11px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; color: var(--text-soft); }
     tbody tr:hover { background: #f8fafc; }
     tbody tr:last-child td { border-bottom: none; }
@@ -833,7 +843,7 @@
     .tag-purple { background: #f5f3ff; color: #6d28d9; }
     .tag-slate { background: #f1f5f9; color: #475569; }
     .tag-soap { background: #ecfeff; color: #0e7490; border: 1px solid #a5f3fc; }
-    .tag-gold { background: var(--blue-soft); color: var(--blue-deep); border: 1px solid #bfdbfe; }
+    .tag-gold { background: var(--gold-10-soft); color: var(--navy-30); border: 1px solid rgba(240, 180, 41, 0.45); }
 
     /* Modal */
     .modal-backdrop {
@@ -867,7 +877,7 @@
       align-items: center;
       justify-content: space-between;
     }
-    .modal-header h2 { font-size: 16px; font-weight: 700; color: var(--blue-deep); }
+    .modal-header h2 { font-size: 16px; font-weight: 700; color: var(--navy-30); }
     .modal-close { background: none; border: none; font-size: 22px; color: var(--muted); cursor: pointer; }
     .modal-body { padding: 20px 22px; }
     .modal-footer {
@@ -884,13 +894,14 @@
       position: fixed;
       bottom: 24px;
       right: 24px;
-      background: var(--blue-deep);
+      background: var(--navy-30);
       color: #fff;
       padding: 12px 18px;
       border-radius: 10px;
       font-size: 13px;
       font-weight: 600;
-      box-shadow: 0 10px 25px rgba(30, 58, 138, 0.3);
+      border-left: 4px solid var(--gold-10);
+      box-shadow: 0 10px 25px rgba(18, 53, 91, 0.3);
       transform: translateY(80px);
       opacity: 0;
       transition: all 0.25s ease;
@@ -912,7 +923,7 @@
       .entry-only-body, .entry-only-header, .entry-only-footer { padding-left: 16px; padding-right: 16px; }
       .entry-only-header .tag-gold { position: static; margin-top: 4px; }
       .filled-by-wrap { margin-left: 0; }
-      .form-grid-3 { grid-template-columns: 1fr; }
+      .form-grid-3, .form-grid-2 { grid-template-columns: 1fr; }
       .pie-layout { grid-template-columns: 1fr; }
     }
   </style>
@@ -986,22 +997,21 @@
     <div id="frontdesk-view" class="entry-only-wrap hidden">
       <div class="entry-only-card glass">
         <div class="entry-only-header">
-          <div class="entry-header-icon">📋</div>
           <div>
             <h2>ទម្រង់បញ្ចូលព័ត៌មានអតិថិជនសាកសួរព័ត៌មាន</h2>
-            <p>កាលបរិច្ឆេទត្រូវបានកត់ត្រាដោយស្វ័យប្រវត្តិសម្រាប់ថ្ងៃនេះ</p>
+            <p>ការកត់ត្រាព័ត៌មានអតិថិជនប្រចាំថ្ងៃ</p>
           </div>
-          <span class="tag tag-gold" id="frontdesk-today-count">បានបញ្ចូលថ្ងៃនេះ: 0</span>
+          <span class="tag tag-gold" id="frontdesk-today-count"><span class="tag-dot"></span> បានបញ្ចូលថ្ងៃនេះ: 0</span>
         </div>
 
         <form id="frontdesk-form" onsubmit="submitFrontDeskEntry(event)">
           <div class="entry-only-body">
             <div class="entry-success-banner" id="frontdesk-success">
-              <span>✅ បានបញ្ចូលទិន្នន័យអតិថិជនថ្មីដោយជោគជ័យ!</span>
+              <span>បានបញ្ចូលទិន្នន័យអតិថិជនថ្មីដោយជោគជ័យ</span>
               <span style="font-size: 12.5px; font-weight: 500;">អ្នកអាចបន្តបញ្ចូលអតិថិជនបន្ទាប់ទៀត</span>
             </div>
 
-            <!-- Section 1: General (Dark Blue 01) -->
+            <!-- Section 1: General -->
             <div class="section-block">
               <div class="section-title sec-blue">
                 <div class="section-title-left">
@@ -1009,14 +1019,8 @@
                   <span>ព័ត៌មានទូទៅ</span>
                 </div>
                 <div class="filled-by-wrap">
-                  <label for="fd-filled-by">👤 បំពេញដោយ៖</label>
-                  <select id="fd-filled-by" onchange="saveFilledByPreference()">
-                    <option value="">-- ជ្រើសរើសមន្ត្រី --</option>
-                    <option value="មន្ត្រីជួរមុខ ១">មន្ត្រីជួរមុខ ១</option>
-                    <option value="មន្ត្រីជួរមុខ ២">មន្ត្រីជួរមុខ ២</option>
-                    <option value="មន្ត្រីជួរមុខ ៣">មន្ត្រីជួរមុខ ៣</option>
-                    <option value="មន្ត្រីជួរមុខ ៤">មន្ត្រីជួរមុខ ៤</option>
-                  </select>
+                  <label for="fd-filled-by">បំពេញដោយ៖</label>
+                  <input type="text" id="fd-filled-by" placeholder="SCU - ឈ្មោះមន្ត្រី..." oninput="saveFilledByPreference()" />
                 </div>
               </div>
               <div class="form-grid-3">
@@ -1057,11 +1061,13 @@
               </div>
             </div>
 
-            <!-- Section 2: Business (Green 02) -->
+            <!-- Section 2: Business -->
             <div class="section-block">
-              <div class="section-title sec-green">
-                <span class="sec-num green">02</span>
-                <span>ព័ត៌មានអាជីវកម្ម</span>
+              <div class="section-title sec-blue">
+                <div class="section-title-left">
+                  <span class="sec-num blue">02</span>
+                  <span>ព័ត៌មានអាជីវកម្ម</span>
+                </div>
               </div>
               <div class="form-grid-3">
                 <div class="form-group">
@@ -1077,9 +1083,15 @@
                   <input type="text" id="fd-referral" list="referral-options" placeholder="ឧ. ហ្វេសប៊ុក, វេបសាយ SME..." />
                 </div>
 
-                <div class="form-group full">
-                  <label for="fd-challenges">បញ្ហាប្រឈម</label>
-                  <textarea id="fd-challenges" rows="4" placeholder="សរសេរលម្អិតអំពីបញ្ហាប្រឈម ឬសំណួររបស់អតិថិជន..."></textarea>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="fd-challenges">បញ្ហាប្រឈម</label>
+                    <textarea id="fd-challenges" rows="4" placeholder="សរសេរលម្អិតអំពីបញ្ហាប្រឈមរបស់អតិថិជន..."></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label for="fd-requests">សំណូមពរ</label>
+                    <textarea id="fd-requests" rows="4" placeholder="សរសេរអំពីសំណូមពរ ឬតម្រូវការរបស់អតិថិជន..."></textarea>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1087,11 +1099,11 @@
 
           <div class="entry-only-footer">
             <div class="lock-note">
-              🔒 គណនីអ្នកបញ្ចូលព័ត៌មានមិនមានសិទ្ធិមើល ឬកែសម្រួលទិន្នន័យចាស់ទេ
+              សូមពិនិត្យមើលព័ត៌មានឱ្យបានត្រឹមត្រូវមុនពេលបញ្ជូនទិន្នន័យ
             </div>
             <div style="display: flex; gap: 10px;">
               <button type="button" class="btn btn-outline" onclick="resetFrontDeskForm()">សម្អាតទម្រង់</button>
-              <button type="submit" class="btn btn-primary">💾 បញ្ជូនទិន្នន័យ</button>
+              <button type="submit" class="btn btn-primary"><span class="cta-check">✓</span> បញ្ជូនទិន្នន័យ</button>
             </div>
           </div>
         </form>
@@ -1111,7 +1123,7 @@
           </button>
         </div>
         <div style="font-size: 12px; color: var(--muted); padding: 8px 0;">
-          <a href="#" onclick="resetDemoData(event)" style="color: var(--blue-primary); text-decoration: none; font-weight: 600;">ស្ដារទិន្នន័យដើមពី Excel</a>
+          <a href="#" onclick="resetDemoData(event)" style="color: var(--navy-30); text-decoration: none; font-weight: 600;">ស្ដារទិន្នន័យដើមពី Excel</a>
         </div>
       </div>
 
@@ -1275,6 +1287,7 @@
                     <th>ឈ្មោះអាជីវកម្ម</th>
                     <th>ប្រភពណែនាំ</th>
                     <th>បញ្ហាប្រឈម</th>
+                    <th>សំណូមពរ</th>
                     <th>បំពេញដោយ</th>
                     <th style="text-align: center;">សកម្មភាព</th>
                   </tr>
@@ -1375,19 +1388,19 @@
               <input type="text" id="f-referral" list="referral-options" />
             </div>
 
-            <div class="form-group full">
-              <label for="f-challenges">បញ្ហាប្រឈម</label>
-              <textarea id="f-challenges" rows="3"></textarea>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="f-challenges">បញ្ហាប្រឈម</label>
+                <textarea id="f-challenges" rows="3"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="f-requests">សំណូមពរ</label>
+                <textarea id="f-requests" rows="3"></textarea>
+              </div>
             </div>
             <div class="form-group">
               <label for="f-filled-by">បំពេញដោយ</label>
-              <select id="f-filled-by">
-                <option value="">-- មិនបានបញ្ជាក់ --</option>
-                <option value="មន្ត្រីជួរមុខ ១">មន្ត្រីជួរមុខ ១</option>
-                <option value="មន្ត្រីជួរមុខ ២">មន្ត្រីជួរមុខ ២</option>
-                <option value="មន្ត្រីជួរមុខ ៣">មន្ត្រីជួរមុខ ៣</option>
-                <option value="មន្ត្រីជួរមុខ ៤">មន្ត្រីជួរមុខ ៤</option>
-              </select>
+              <input type="text" id="f-filled-by" placeholder="SCU - ឈ្មោះមន្ត្រី..." />
             </div>
           </div>
           <input type="hidden" id="f-date" />
@@ -1451,80 +1464,13 @@
     const STORAGE_KEY = 'crm_walkin_entries_v3';
     const ROLE_KEY = 'crm_walkin_role_v3';
     const GSHEET_KEY = 'crm_walkin_gsheet_url';
-    const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbxYoxfKhAYELAEcxJyQzJF4vzT91zKYW3-rpSutzTEYShqXx4QPu0pCne-y1oKGRqdo/exec';
-    const OLD_BROKEN_GSHEET_URLS = new Set([
-      'https://script.google.com/macros/s/AKfycbyjemtCkLvIzY_Tx-jkggsVJEbjBgZtI32SclPcUkqFrySpHUauil56R0ABmXrKcuZcSQ/exec',
-      'https://script.google.com/macros/s/AKfycbyo8FNmsirnvUgUvryf0uvN-pXzYT8MBSEarzAX074-OjVtmj7KZoMJ9mHpK_KT_Qay/exec'
-    ]);
+    const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyjemtCkLvIzY_Tx-jkggsVJEbjBgZtI32SclPcUkqFrySpHUauil56R0ABmXrKcuZcSQ/exec';
     const FILLED_BY_KEY = 'crm_walkin_filled_by';
     const ROLE_PINS = { manager: '482910' };
 
     function getGSheetUrl() {
       const saved = localStorage.getItem(GSHEET_KEY);
-      if (saved === null || OLD_BROKEN_GSHEET_URLS.has(saved)) {
-        return DEFAULT_GSHEET_URL;
-      }
-      return saved;
-    }
-
-    function normalizeDateToISO(val) {
-      if (!val) return '';
-      const s = String(val).trim();
-      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
-      if (/^\d{4}-\d{2}-\d{2}T/.test(s)) return s.slice(0, 10);
-      const months = { jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06', jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12' };
-      const dMonY = s.match(/^(\d{1,2})[-/\s]([A-Za-z]{3,})[-/\s](\d{4})$/);
-      if (dMonY) {
-        const m = months[dMonY[2].slice(0, 3).toLowerCase()];
-        if (m) return `${dMonY[3]}-${m}-${String(dMonY[1]).padStart(2, '0')}`;
-      }
-      const dmy = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-      if (dmy) {
-        return `${dmy[3]}-${String(dmy[2]).padStart(2, '0')}-${String(dmy[1]).padStart(2, '0')}`;
-      }
-      const parsed = new Date(s);
-      if (!isNaN(parsed.getTime())) {
-        return `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, '0')}-${String(parsed.getDate()).padStart(2, '0')}`;
-      }
-      return s;
-    }
-
-    function normalizeTimeTo24h(val) {
-      if (!val) return '';
-      const s = String(val).trim();
-      if (/^\d{2}:\d{2}$/.test(s)) return s;
-      const m12 = s.match(/^(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM)$/i);
-      if (m12) {
-        let h = parseInt(m12[1], 10);
-        const min = m12[2];
-        const ampm = m12[3].toUpperCase();
-        if (ampm === 'PM' && h < 12) h += 12;
-        if (ampm === 'AM' && h === 12) h = 0;
-        return `${String(h).padStart(2, '0')}:${min}`;
-      }
-      const m24 = s.match(/^(\d{1,2}):(\d{2})/);
-      if (m24) return `${String(m24[1]).padStart(2, '0')}:${m24[2]}`;
-      return s;
-    }
-
-    function normalizeGSheetEntry(item, idx) {
-      return {
-        id: Number(item.id || item.rowIndex || item.no || (idx + 1)),
-        rowIndex: item.rowIndex,
-        date: normalizeDateToISO(item.date),
-        time: normalizeTimeTo24h(item.time),
-        customerType: String(item.customerType || 'ថ្មី').trim() || 'ថ្មី',
-        location: String(item.location || '-').trim() || '-',
-        businessName: String(item.businessName || '-').trim() || '-',
-        rep: String(item.rep ?? item.representative ?? '-').trim() || '-',
-        phone: String(item.phone || '-').trim() || '-',
-        businessType: String(item.businessType || '').trim(),
-        serviceUsed: String(item.serviceUsed || '').trim(),
-        channel: String(item.channel || 'មកផ្ទាល់').trim() || 'មកផ្ទាល់',
-        referral: String(item.referral ?? item.referralSource ?? '').trim(),
-        challenges: String(item.challenges || '').trim(),
-        filledBy: String(item.filledBy || '').trim()
-      };
+      return saved === null ? DEFAULT_GSHEET_URL : saved;
     }
 
     let currentRole = null;
@@ -1538,7 +1484,7 @@
     let businessPieChart = null;
     let channelPieChart = null;
 
-    const COLORS = ['#2563eb', '#0891b2', '#7c3aed', '#059669', '#d97706', '#e11d48', '#4f46e5', '#0d9488', '#ea580c', '#64748b'];
+    const COLORS = ['#12355B', '#F0B429', '#0891b2', '#059669', '#7c3aed', '#e11d48', '#2563eb', '#0d9488', '#ea580c', '#64748b'];
 
     function showManagerLogin() {
       document.getElementById('app-container').classList.add('hidden');
@@ -1619,10 +1565,9 @@
         try {
           const res = await fetch(gsheetUrl, { cache: 'no-store' });
           if (res.ok) {
-            const payload = await res.json();
-            const list = Array.isArray(payload) ? payload : (Array.isArray(payload?.data) ? payload.data : null);
-            if (list) {
-              entries = list.map((item, idx) => normalizeGSheetEntry(item, idx));
+            const data = await res.json();
+            if (Array.isArray(data)) {
+              entries = data;
               backendMode = 'gsheet';
               document.getElementById('sync-status-text').textContent = 'Google Sheets';
               localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
@@ -1661,12 +1606,10 @@
             await fetch(gsheetUrl, {
               method: 'POST',
               mode: 'no-cors',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ action: 'syncAll', entries })
             });
-          } catch (err) {
-            showToast('⚠️ មិនអាចផ្ញើទៅ Google Sheet បានទេ');
-          }
+          } catch (err) {}
         }
       }
     }
@@ -1694,14 +1637,14 @@
     function updateFrontDeskTodayCount() {
       const today = todayISO();
       const count = entries.filter(e => e.date === today).length;
-      document.getElementById('frontdesk-today-count').textContent = `បានបញ្ចូលថ្ងៃនេះ: ${count}`;
+      document.getElementById('frontdesk-today-count').innerHTML = `<span class="tag-dot"></span> បានបញ្ចូលថ្ងៃនេះ: ${count}`;
     }
 
     async function submitFrontDeskEntry(e) {
       e.preventDefault();
-      const filledBy = document.getElementById('fd-filled-by').value;
+      const filledBy = document.getElementById('fd-filled-by').value.trim();
       if (!filledBy) {
-        showToast('⚠️ សូមជ្រើសរើសឈ្មោះមន្ត្រី (បំពេញដោយ) ជាមុនសិន!');
+        showToast('⚠️ សូមសរសេរឈ្មោះមន្ត្រី (បំពេញដោយ) ជាមុនសិន!');
         document.getElementById('fd-filled-by').focus();
         return;
       }
@@ -1718,6 +1661,7 @@
         businessName: document.getElementById('fd-business-name').value.trim() || '-',
         referral: document.getElementById('fd-referral').value.trim(),
         challenges: document.getElementById('fd-challenges').value.trim(),
+        requests: document.getElementById('fd-requests').value.trim(),
         filledBy: filledBy
       };
 
@@ -1889,10 +1833,10 @@
 
       const datasets = trendMode === 'stacked'
         ? [
-            { label: 'មកផ្ទាល់', data: walkinCounts, backgroundColor: '#2563eb', borderRadius: 6, maxBarThickness: 38 },
-            { label: 'ទូរសព្ទ / អនឡាញ / ខ្លួនឯង', data: remoteCounts, backgroundColor: '#93c5fd', borderRadius: 6, maxBarThickness: 38 }
+            { label: 'មកផ្ទាល់', data: walkinCounts, backgroundColor: '#12355B', borderRadius: 6, maxBarThickness: 38 },
+            { label: 'ទូរសព្ទ / អនឡាញ / ខ្លួនឯង', data: remoteCounts, backgroundColor: '#F0B429', borderRadius: 6, maxBarThickness: 38 }
           ]
-        : [{ label: 'អតិថិជនសរុបប្រចាំថ្ងៃ', data: totalCounts, backgroundColor: '#1d4ed8', borderRadius: 6, maxBarThickness: 42 }];
+        : [{ label: 'អតិថិជនសរុបប្រចាំថ្ងៃ', data: totalCounts, backgroundColor: '#12355B', borderRadius: 6, maxBarThickness: 42 }];
 
       if (dailyChart) dailyChart.destroy();
       dailyChart = new Chart(document.getElementById('dailyTrendChart').getContext('2d'), {
@@ -1922,7 +1866,7 @@
         const soapCount = data.filter(e => isSoapBusiness(e.businessType)).length;
         labels = ['ផលិតសាប៊ូ', 'មិនមែនសាប៊ូ / អាជីវកម្មផ្សេងៗ'];
         values = [soapCount, data.length - soapCount];
-        colors = ['#2563eb', '#94a3b8'];
+        colors = ['#12355B', '#F0B429'];
       } else {
         const counts = {};
         data.forEach(e => { const k = (e.businessType || 'មិនបានបញ្ជាក់').trim(); counts[k] = (counts[k] || 0) + 1; });
@@ -1962,7 +1906,7 @@
         data.forEach(e => { const k = (e.channel || 'ផ្សេងៗ').trim(); counts[k] = (counts[k] || 0) + 1; });
         const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
         const labels = sorted.map(s => s[0]), values = sorted.map(s => s[1]);
-        const colors = ['#2563eb', '#0891b2', '#059669', '#7c3aed', '#d97706'];
+        const colors = ['#12355B', '#F0B429', '#059669', '#0891b2', '#7c3aed'];
 
         if (channelPieChart) channelPieChart.destroy();
         channelPieChart = new Chart(document.getElementById('channelPieChart').getContext('2d'), {
@@ -1991,7 +1935,7 @@
           ? '<div class="empty-state">គ្មានទិន្នន័យ</div>'
           : sorted.map(([name, val]) => `
               <div>
-                <div class="bar-row-top"><span style="font-weight:500;color:var(--text);">${name}</span><span style="font-weight:700;color:var(--blue-deep);font-family:'Inter',sans-serif;">${val}</span></div>
+                <div class="bar-row-top"><span style="font-weight:500;color:var(--text);">${name}</span><span style="font-weight:700;color:var(--navy-30);font-family:'Inter',sans-serif;">${val}</span></div>
                 <div class="bar-track"><div class="bar-fill" style="width:${Math.round((val / maxVal) * 100)}%"></div></div>
               </div>
             `).join('');
@@ -2008,7 +1952,7 @@
         if (fSoap === 'soap' && !isSoapBusiness(e.businessType)) return false;
         if (fSoap === 'non-soap' && isSoapBusiness(e.businessType)) return false;
         if (q) {
-          const hay = [e.date, e.location, e.businessName, e.rep, e.phone, e.businessType, e.channel, e.referral, e.challenges].join(' ').toLowerCase();
+          const hay = [e.date, e.location, e.businessName, e.rep, e.phone, e.businessType, e.channel, e.referral, e.challenges, e.requests, e.filledBy].join(' ').toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -2017,7 +1961,7 @@
       document.getElementById('total-count-badge').textContent = entries.length;
       const tbody = document.getElementById('entries-tbody');
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="14" class="empty-state">មិនមានទិន្នន័យត្រូវនឹងការស្វែងរកឡើយ</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="15" class="empty-state">មិនមានទិន្នន័យត្រូវនឹងការស្វែងរកឡើយ</td></tr>`;
         return;
       }
 
@@ -2037,7 +1981,8 @@
             <td><span class="tag ${soap ? 'tag-soap' : 'tag-slate'}">${escapeHtml(e.businessType || '-')}</span></td>
             <td>${escapeHtml(e.businessName || '-')}</td>
             <td>${escapeHtml(e.referral || '-')}</td>
-            <td style="max-width:240px;white-space:normal;">${escapeHtml(e.challenges || '-')}</td>
+            <td style="max-width:220px;white-space:normal;">${escapeHtml(e.challenges || '-')}</td>
+            <td style="max-width:220px;white-space:normal;">${escapeHtml(e.requests || '-')}</td>
             <td>${escapeHtml(e.filledBy || '-')}</td>
             <td style="white-space:nowrap;text-align:center;">
               <button class="btn btn-edit-ghost btn-sm" onclick="editEntry(${e.id})" title="កែសម្រួល">✏️</button>
@@ -2068,6 +2013,7 @@
         document.getElementById('f-business-name').value = entry.businessName || '';
         document.getElementById('f-referral').value = entry.referral || '';
         document.getElementById('f-challenges').value = entry.challenges || '';
+        document.getElementById('f-requests').value = entry.requests || '';
         document.getElementById('f-filled-by').value = entry.filledBy || '';
       } else {
         document.getElementById('modal-title').textContent = 'បញ្ចូលកំណត់ត្រាអតិថិជនថ្មី';
@@ -2096,7 +2042,8 @@
         businessName: document.getElementById('f-business-name').value.trim() || '-',
         referral: document.getElementById('f-referral').value.trim(),
         challenges: document.getElementById('f-challenges').value.trim(),
-        filledBy: document.getElementById('f-filled-by').value
+        requests: document.getElementById('f-requests').value.trim(),
+        filledBy: document.getElementById('f-filled-by').value.trim()
       };
 
       if (editId) {
@@ -2143,9 +2090,9 @@
     }
 
     function exportCSV() {
-      const headers = ['ល.រ.', 'កាលបរិច្ឆេទ', 'ម៉ោង', 'អតិថិជន', 'ទីតាំងអាជីវកម្ម', 'ឈ្មោះអតិថិជន', 'លេខទំនាក់ទំនង', 'ចរន្តប្រើប្រាស់', 'ប្រភេទអាជីវកម្ម', 'ឈ្មោះអាជីវកម្ម', 'ប្រភពណែនាំ', 'បញ្ហាប្រឈម', 'បំពេញដោយ'];
+      const headers = ['ល.រ.', 'កាលបរិច្ឆេទ', 'ម៉ោង', 'អតិថិជន', 'ទីតាំងអាជីវកម្ម', 'ឈ្មោះអតិថិជន', 'លេខទំនាក់ទំនង', 'ចរន្តប្រើប្រាស់', 'ប្រភេទអាជីវកម្ម', 'ឈ្មោះអាជីវកម្ម', 'ប្រភពណែនាំ', 'បញ្ហាប្រឈម', 'សំណូមពរ', 'បំពេញដោយ'];
       const rows = entries.map((e, i) => [
-        i + 1, e.date, e.time, e.customerType, e.location, e.rep, e.phone, e.channel, e.businessType, e.businessName, e.referral, e.challenges, e.filledBy
+        i + 1, e.date, e.time, e.customerType, e.location, e.rep, e.phone, e.channel, e.businessType, e.businessName, e.referral, e.challenges, e.requests, e.filledBy
       ].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
       const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
