@@ -1175,11 +1175,16 @@
             </div>
             <div class="kpi-card glass">
               <div class="kpi-top">
-                <span class="kpi-title">អតិថិជនថ្មី</span>
-                <div class="kpi-icon">✨</div>
+                <span class="kpi-title">ទីតាំងឈានមុខគេ</span>
+                <div class="kpi-icon" style="background: #f1f5f9; border-color: #e2e8f0; color: var(--navy-30);">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                </div>
               </div>
-              <div class="kpi-value" id="kpi-new">0</div>
-              <div class="kpi-sub" id="kpi-new-sub">-</div>
+              <div class="kpi-value" id="kpi-top-location" style="font-size: 26px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">-</div>
+              <div class="kpi-sub" id="kpi-top-location-sub">-</div>
             </div>
           </div>
 
@@ -1926,8 +1931,26 @@
       document.getElementById('kpi-remote-sub').textContent =
         `${total ? Math.round((remote / total) * 100) : 0}% (ទូរសព្ទ / អនឡាញ / ខ្លួនឯង)`;
 
-      document.getElementById('kpi-new').textContent = newCust;
-      document.getElementById('kpi-new-sub').textContent = `ធ្លាប់មក: ${retCust}`;
+      const locationCounts = {};
+      data.forEach(e => {
+        const loc = String(e.location || '').trim();
+        if (loc && loc !== '-') {
+          locationCounts[loc] = (locationCounts[loc] || 0) + 1;
+        }
+      });
+      const topLocation = Object.entries(locationCounts).sort((a, b) => b[1] - a[1])[0];
+      const topLocEl = document.getElementById('kpi-top-location');
+      const topLocSubEl = document.getElementById('kpi-top-location-sub');
+      if (topLocation) {
+        const [locName, locCount] = topLocation;
+        topLocEl.textContent = locName;
+        topLocEl.title = locName;
+        topLocSubEl.textContent = `${locCount} ករណី (${total ? Math.round((locCount / total) * 100) : 0}%)`;
+      } else {
+        topLocEl.textContent = 'មិនទាន់មាន';
+        topLocEl.title = '';
+        topLocSubEl.textContent = '0 ករណី (0%)';
+      }
 
       renderDailyTrendChart(data, fromVal, toVal);
       renderBusinessPieChart(data);
