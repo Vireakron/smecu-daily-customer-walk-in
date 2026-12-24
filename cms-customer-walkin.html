@@ -827,13 +827,43 @@
     }
     .filter-select option { background: #ffffff; color: var(--text); }
 
-    .table-wrap { overflow-x: auto; border: 1px solid #cbd5e1; border-radius: 12px; background: #ffffff; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 1180px; }
-    thead { background: var(--bg-60); border-bottom: 1px solid #cbd5e1; }
-    th { text-align: left; padding: 12px 12px; font-weight: 700; color: var(--navy-30); white-space: nowrap; font-size: 12.5px; }
-    td { padding: 11px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; color: var(--text-soft); }
-    tbody tr:hover { background: #f8fafc; }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      background: #ffffff;
+      -webkit-overflow-scrolling: touch;
+    }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; min-width: 1850px; }
+    thead { background: var(--bg-60); }
+    th {
+      text-align: left;
+      padding: 12px 14px;
+      font-weight: 700;
+      color: var(--navy-30);
+      white-space: nowrap;
+      font-size: 12.5px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: top;
+      color: var(--text-soft);
+      background: #ffffff;
+    }
+    tbody tr:hover td { background: #f8fafc; }
     tbody tr:last-child td { border-bottom: none; }
+
+    th.col-actions, td.col-actions {
+      position: sticky;
+      right: 0;
+      z-index: 2;
+      text-align: center;
+      white-space: nowrap;
+      box-shadow: -4px 0 10px -4px rgba(15, 23, 42, 0.08);
+    }
+    th.col-actions { background: var(--bg-60); z-index: 3; }
 
     .tag {
       display: inline-flex;
@@ -1273,21 +1303,21 @@
               <table>
                 <thead>
                   <tr>
-                    <th>ល.រ.</th>
-                    <th>កាលបរិច្ឆេទ</th>
-                    <th>ម៉ោង</th>
-                    <th>អតិថិជន</th>
-                    <th>ទីតាំង</th>
-                    <th>ឈ្មោះអតិថិជន</th>
-                    <th>លេខទំនាក់ទំនង</th>
-                    <th>ចរន្តប្រើប្រាស់</th>
-                    <th style="width:140px;max-width:145px;">ប្រភេទអាជីវកម្ម</th>
-                    <th>ឈ្មោះអាជីវកម្ម</th>
-                    <th>ប្រភពណែនាំ</th>
-                    <th style="min-width:280px;">បញ្ហាប្រឈម</th>
-                    <th style="min-width:280px;">សំណូមពរ</th>
-                    <th>បំពេញដោយ</th>
-                    <th style="text-align: center;">សកម្មភាព</th>
+                    <th style="width:48px;text-align:center;">ល.រ.</th>
+                    <th style="width:105px;">កាលបរិច្ឆេទ</th>
+                    <th style="width:70px;">ម៉ោង</th>
+                    <th style="width:85px;">អតិថិជន</th>
+                    <th style="min-width:120px;">ទីតាំង</th>
+                    <th style="min-width:150px;">ឈ្មោះអតិថិជន</th>
+                    <th style="min-width:125px;">លេខទំនាក់ទំនង</th>
+                    <th style="min-width:115px;">ចរន្តប្រើប្រាស់</th>
+                    <th style="width:150px;max-width:160px;">ប្រភេទអាជីវកម្ម</th>
+                    <th style="min-width:170px;">ឈ្មោះអាជីវកម្ម</th>
+                    <th style="min-width:145px;">ប្រភពណែនាំ</th>
+                    <th style="min-width:290px;">បញ្ហាប្រឈម</th>
+                    <th style="min-width:290px;">សំណូមពរ</th>
+                    <th style="min-width:130px;">បំពេញដោយ</th>
+                    <th class="col-actions" style="width:92px;">សកម្មភាព</th>
                   </tr>
                 </thead>
                 <tbody id="entries-tbody"></tbody>
@@ -2214,21 +2244,21 @@
         const channelTag = e.channel === 'មកផ្ទាល់' ? 'tag-green' : (e.channel === 'ទូរសព្ទ' ? 'tag-purple' : 'tag-slate');
         return `
           <tr>
-            <td style="font-family:'Inter',sans-serif;color:var(--muted);font-weight:600;">${idx + 1}</td>
+            <td style="font-family:'Inter',sans-serif;color:var(--muted);font-weight:600;text-align:center;">${idx + 1}</td>
             <td style="font-family:'Inter',sans-serif;white-space:nowrap;font-weight:500;">${formatDateKH(e.date)}</td>
-            <td style="font-family:'Inter',sans-serif;color:var(--muted);">${e.time || '-'}</td>
-            <td><span class="tag tag-slate">${e.customerType || 'ថ្មី'}</span></td>
-            <td>${escapeHtml(e.location || '-')}</td>
-            <td style="font-weight:600;color:var(--text);">${escapeHtml(e.rep || '-')}</td>
+            <td style="font-family:'Inter',sans-serif;color:var(--muted);white-space:nowrap;">${e.time || '-'}</td>
+            <td style="white-space:nowrap;"><span class="tag tag-slate">${e.customerType || 'ថ្មី'}</span></td>
+            <td style="min-width:120px;white-space:normal;">${escapeHtml(e.location || '-')}</td>
+            <td style="min-width:150px;font-weight:600;color:var(--text);white-space:normal;">${escapeHtml(e.rep || '-')}</td>
             <td style="font-family:'Inter',sans-serif;white-space:nowrap;">${escapeHtml(e.phone || '-')}</td>
-            <td><span class="tag ${channelTag}">${escapeHtml(e.channel || '-')}</span></td>
-            <td style="max-width:145px;white-space:normal;"><span class="tag ${soap ? 'tag-soap' : 'tag-slate'}" style="white-space:normal;line-height:1.4;border-radius:10px;">${escapeHtml(e.businessType || '-')}</span></td>
-            <td>${escapeHtml(e.businessName || '-')}</td>
-            <td>${escapeHtml(e.referral || '-')}</td>
-            <td style="min-width:280px;max-width:380px;white-space:normal;line-height:1.55;">${escapeHtml(e.challenges || '-')}</td>
-            <td style="min-width:280px;max-width:380px;white-space:normal;line-height:1.55;">${escapeHtml(e.requests || '-')}</td>
-            <td>${escapeHtml(e.filledBy || '-')}</td>
-            <td style="white-space:nowrap;text-align:center;">
+            <td style="white-space:nowrap;"><span class="tag ${channelTag}">${escapeHtml(e.channel || '-')}</span></td>
+            <td style="max-width:160px;white-space:normal;"><span class="tag ${soap ? 'tag-soap' : 'tag-slate'}" style="white-space:normal;line-height:1.4;border-radius:10px;">${escapeHtml(e.businessType || '-')}</span></td>
+            <td style="min-width:170px;white-space:normal;">${escapeHtml(e.businessName || '-')}</td>
+            <td style="min-width:145px;white-space:normal;">${escapeHtml(e.referral || '-')}</td>
+            <td style="min-width:290px;max-width:360px;white-space:normal;line-height:1.55;">${escapeHtml(e.challenges || '-')}</td>
+            <td style="min-width:290px;max-width:360px;white-space:normal;line-height:1.55;">${escapeHtml(e.requests || '-')}</td>
+            <td style="min-width:130px;white-space:normal;">${escapeHtml(e.filledBy || '-')}</td>
+            <td class="col-actions">
               <button class="btn btn-edit-ghost btn-sm" onclick="editEntry(${e.id})" title="កែសម្រួល">✏️</button>
               <button class="btn btn-danger-ghost btn-sm" onclick="deleteEntry(${e.id})" title="លុប">🗑️</button>
             </td>
