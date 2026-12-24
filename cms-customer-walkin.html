@@ -1281,11 +1281,11 @@
                     <th>ឈ្មោះអតិថិជន</th>
                     <th>លេខទំនាក់ទំនង</th>
                     <th>ចរន្តប្រើប្រាស់</th>
-                    <th>ប្រភេទអាជីវកម្ម</th>
+                    <th style="width:140px;max-width:145px;">ប្រភេទអាជីវកម្ម</th>
                     <th>ឈ្មោះអាជីវកម្ម</th>
                     <th>ប្រភពណែនាំ</th>
-                    <th>បញ្ហាប្រឈម</th>
-                    <th>សំណូមពរ</th>
+                    <th style="min-width:280px;">បញ្ហាប្រឈម</th>
+                    <th style="min-width:280px;">សំណូមពរ</th>
                     <th>បំពេញដោយ</th>
                     <th style="text-align: center;">សកម្មភាព</th>
                   </tr>
@@ -2222,11 +2222,11 @@
             <td style="font-weight:600;color:var(--text);">${escapeHtml(e.rep || '-')}</td>
             <td style="font-family:'Inter',sans-serif;white-space:nowrap;">${escapeHtml(e.phone || '-')}</td>
             <td><span class="tag ${channelTag}">${escapeHtml(e.channel || '-')}</span></td>
-            <td><span class="tag ${soap ? 'tag-soap' : 'tag-slate'}">${escapeHtml(e.businessType || '-')}</span></td>
+            <td style="max-width:145px;white-space:normal;"><span class="tag ${soap ? 'tag-soap' : 'tag-slate'}" style="white-space:normal;line-height:1.4;border-radius:10px;">${escapeHtml(e.businessType || '-')}</span></td>
             <td>${escapeHtml(e.businessName || '-')}</td>
             <td>${escapeHtml(e.referral || '-')}</td>
-            <td style="max-width:220px;white-space:normal;">${escapeHtml(e.challenges || '-')}</td>
-            <td style="max-width:220px;white-space:normal;">${escapeHtml(e.requests || '-')}</td>
+            <td style="min-width:280px;max-width:380px;white-space:normal;line-height:1.55;">${escapeHtml(e.challenges || '-')}</td>
+            <td style="min-width:280px;max-width:380px;white-space:normal;line-height:1.55;">${escapeHtml(e.requests || '-')}</td>
             <td>${escapeHtml(e.filledBy || '-')}</td>
             <td style="white-space:nowrap;text-align:center;">
               <button class="btn btn-edit-ghost btn-sm" onclick="editEntry(${e.id})" title="កែសម្រួល">✏️</button>
