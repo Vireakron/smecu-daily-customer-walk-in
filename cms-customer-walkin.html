@@ -619,51 +619,55 @@
 
     .filter-bar {
       border-radius: var(--radius);
-      padding: 14px 18px;
+      padding: 12px 16px;
       margin-bottom: 20px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 14px;
+      justify-content: flex-end;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .filter-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .filter-label { font-size: 13px; font-weight: 600; color: var(--navy-30); }
 
-    .date-input-wrap {
+    .date-range-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 5px 10px;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 8px 16px;
+      flex-wrap: wrap;
     }
-    .date-input-wrap span { font-size: 12px; color: var(--muted); }
-    .date-input-wrap input[type="date"] {
+    .date-range-label { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .date-range-arrow { color: #94a3b8; font-weight: 600; margin: 0 2px; }
+    .date-range-pill input[type="date"] {
       border: none;
       background: transparent;
       font-family: 'Inter', sans-serif;
-      font-size: 13px;
-      color: var(--text);
+      font-size: 13.5px;
+      color: var(--navy-30);
       font-weight: 600;
       outline: none;
+      cursor: pointer;
     }
 
-    .preset-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .preset-pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .preset-pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
+      padding: 9px 16px;
+      border-radius: 13px;
+      border: 1px solid #e2e8f0;
       background: #ffffff;
-      color: var(--text-soft);
-      font-size: 12px;
-      font-weight: 600;
+      color: var(--navy-30);
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
       font-family: inherit;
+      transition: all 0.15s ease;
     }
-    .preset-pill:hover { border-color: var(--navy-30); color: var(--navy-30); }
+    .preset-pill:hover { border-color: var(--navy-30); background: #f8fafc; }
     .preset-pill.active {
       background: var(--navy-30);
       color: #ffffff;
@@ -976,9 +980,6 @@
           <span class="sync-dot"></span>
           <span id="sync-status-text">Local Storage</span>
         </span>
-        <button class="btn btn-outline hidden" id="btn-sync-settings" onclick="openSyncModal()">
-          🔗 ភ្ជាប់ទិន្នន័យ
-        </button>
         <button class="btn btn-outline hidden" id="btn-export-csv" onclick="exportCSV()">
           ⬇️ ទាញយកទិន្នន័យ
         </button>
@@ -1132,23 +1133,18 @@
         <!-- DASHBOARD -->
         <section id="view-dashboard" class="view active">
           <div class="filter-bar glass">
-            <div class="filter-group">
-              <span class="filter-label">📅 ច្រោះតាមកាលបរិច្ឆេទ៖</span>
-              <div class="date-input-wrap">
-                <span>ចាប់ពី</span>
-                <input type="date" id="filter-from" onchange="onCustomDateChange()" />
-              </div>
-              <span style="color: var(--muted); font-weight: 600;">→</span>
-              <div class="date-input-wrap">
-                <span>ដល់</span>
-                <input type="date" id="filter-to" onchange="onCustomDateChange()" />
-              </div>
+            <div class="date-range-pill">
+              <span class="date-range-label">ចាប់ពី</span>
+              <input type="date" id="filter-from" onchange="onCustomDateChange()" />
+              <span class="date-range-arrow">→</span>
+              <span class="date-range-label">ដល់</span>
+              <input type="date" id="filter-to" onchange="onCustomDateChange()" />
             </div>
             <div class="preset-pills">
-              <button class="preset-pill active" id="preset-all" onclick="applyDatePreset('all')">ទាំងអស់</button>
+              <button class="preset-pill" id="preset-today" onclick="applyDatePreset('today')">ថ្ងៃនេះ</button>
               <button class="preset-pill" id="preset-7d" onclick="applyDatePreset('7d')">៧ ថ្ងៃចុងក្រោយ</button>
-              <button class="preset-pill" id="preset-week1" onclick="applyDatePreset('week1')">២ – ៩ ធ្នូ</button>
-              <button class="preset-pill" id="preset-2d" onclick="applyDatePreset('2d')">២ ថ្ងៃចុងក្រោយ</button>
+              <button class="preset-pill" id="preset-30d" onclick="applyDatePreset('30d')">៣០ ថ្ងៃចុងក្រោយ</button>
+              <button class="preset-pill active" id="preset-all" onclick="applyDatePreset('all')">ទាំងអស់</button>
             </div>
           </div>
 
@@ -1190,12 +1186,8 @@
           <div class="card glass">
             <div class="card-header">
               <div>
-                <div class="card-title">ចំនួនអតិថិជនប្រចាំថ្ងៃ</div>
-                <div class="card-subtitle">បង្ហាញតាមកាលបរិច្ឆេទដែលបានជ្រើស (បំបែកតាមមកផ្ទាល់ និងទូរសព្ទ/ផ្សេងៗ)</div>
-              </div>
-              <div class="toggle-group">
-                <button class="toggle-btn active" id="trend-stacked" onclick="setTrendMode('stacked')">បំបែកតាមចរន្ត</button>
-                <button class="toggle-btn" id="trend-total" onclick="setTrendMode('total')">សរុបប្រចាំថ្ងៃ</button>
+                <div class="card-title" style="color: var(--navy-30); font-size: 16px;">ចំនួនអតិថិជនប្រចាំថ្ងៃ</div>
+                <div class="card-subtitle">បង្ហាញបរិមាណសរុបរៀងរាល់ថ្ងៃក្នុងចន្លោះកាលបរិច្ឆេទដែលបានជ្រើសរើស</div>
               </div>
             </div>
             <div class="chart-full-wrap">
@@ -1641,7 +1633,6 @@
       document.getElementById('frontdesk-view').classList.toggle('hidden', isManager);
       document.getElementById('manager-view').classList.toggle('hidden', !isManager);
       document.getElementById('sync-status-pill').classList.toggle('hidden', !isManager);
-      document.getElementById('btn-sync-settings').classList.toggle('hidden', !isManager);
       document.getElementById('btn-export-csv').classList.toggle('hidden', !isManager);
       document.getElementById('btn-manager-add').classList.toggle('hidden', !isManager);
       document.getElementById('btn-logout').classList.toggle('hidden', !isManager);
@@ -1859,7 +1850,14 @@
 
     function getDateBounds() {
       const dates = entries.map(e => e.date).filter(Boolean).sort();
-      return { min: dates[0] || '2026-12-01', max: dates[dates.length - 1] || '2026-12-31' };
+      const today = todayISO();
+      return { min: dates[0] || today, max: dates[dates.length - 1] || today };
+    }
+
+    function shiftDateISO(isoDate, deltaDays) {
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + deltaDays);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
     }
 
     function applyDatePreset(preset) {
@@ -1868,27 +1866,22 @@
       if (pill) pill.classList.add('active');
 
       const { min, max } = getDateBounds();
+      const today = todayISO();
       const fromInput = document.getElementById('filter-from');
       const toInput = document.getElementById('filter-to');
 
       if (preset === 'all') {
         fromInput.value = min;
         toInput.value = max;
-      } else if (preset === 'week1') {
-        fromInput.value = '2026-12-02';
-        toInput.value = '2026-12-09';
+      } else if (preset === 'today') {
+        fromInput.value = today;
+        toInput.value = today;
       } else if (preset === '7d') {
-        const end = new Date(max + 'T00:00:00');
-        const start = new Date(end);
-        start.setDate(start.getDate() - 6);
-        fromInput.value = start.toISOString().slice(0, 10);
-        toInput.value = max;
-      } else if (preset === '2d') {
-        const end = new Date(max + 'T00:00:00');
-        const start = new Date(end);
-        start.setDate(start.getDate() - 1);
-        fromInput.value = start.toISOString().slice(0, 10);
-        toInput.value = max;
+        fromInput.value = shiftDateISO(today, -6);
+        toInput.value = today;
+      } else if (preset === '30d') {
+        fromInput.value = shiftDateISO(today, -29);
+        toInput.value = today;
       }
       renderDashboard();
     }
@@ -1965,51 +1958,126 @@
     function enumerateDates(from, to) {
       if (!from || !to || from > to) return [];
       const result = [];
-      const cur = new Date(from + 'T00:00:00');
-      const end = new Date(to + 'T00:00:00');
+      const [fy, fm, fd] = from.split('-').map(Number);
+      const [ty, tm, td] = to.split('-').map(Number);
+      const cur = new Date(fy, fm - 1, fd);
+      const end = new Date(ty, tm - 1, td);
       if (Math.round((end - cur) / 86400000) > 90) return null;
       while (cur <= end) {
-        result.push(cur.toISOString().slice(0, 10));
+        result.push(`${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, '0')}-${String(cur.getDate()).padStart(2, '0')}`);
         cur.setDate(cur.getDate() + 1);
       }
       return result;
     }
 
+    const dailyPointLabelsPlugin = {
+      id: 'dailyPointLabels',
+      afterDatasetsDraw(chart) {
+        const { ctx } = chart;
+        const meta = chart.getDatasetMeta(0);
+        const values = chart.data.datasets[0]?.data || [];
+        ctx.save();
+        ctx.font = "700 11.5px 'Inter', 'Kantumruy Pro', sans-serif";
+        ctx.fillStyle = '#12355B';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        meta.data.forEach((pt, i) => {
+          const val = values[i];
+          if (val > 0) {
+            ctx.fillText(String(val), pt.x, pt.y - 8);
+          }
+        });
+        ctx.restore();
+      }
+    };
+
     function renderDailyTrendChart(data, from, to) {
       let labels = enumerateDates(from, to);
       if (!labels || labels.length === 0) labels = [...new Set(data.map(e => e.date))].sort();
 
-      const walkinCounts = labels.map(d => data.filter(e => e.date === d && e.channel === 'មកផ្ទាល់').length);
-      const remoteCounts = labels.map(d => data.filter(e => e.date === d && e.channel !== 'មកផ្ទាល់').length);
-      const totalCounts = labels.map((d, i) => walkinCounts[i] + remoteCounts[i]);
+      const totalCounts = labels.map(d => data.filter(e => e.date === d).length);
       const displayLabels = labels.map(d => { const [, m, day] = d.split('-'); return `${day}/${m}`; });
+      const hasAnyValue = totalCounts.some(v => v > 0);
+      const maxVal = Math.max(...totalCounts, 0);
 
-      const datasets = trendMode === 'stacked'
-        ? [
-            { label: 'មកផ្ទាល់', data: walkinCounts, backgroundColor: '#12355B', borderRadius: 6, maxBarThickness: 38 },
-            { label: 'ទូរសព្ទ / អនឡាញ / ខ្លួនឯង', data: remoteCounts, backgroundColor: '#F0B429', borderRadius: 6, maxBarThickness: 38 }
-          ]
-        : [{ label: 'អតិថិជនសរុបប្រចាំថ្ងៃ', data: totalCounts, backgroundColor: '#12355B', borderRadius: 6, maxBarThickness: 42 }];
+      const canvas = document.getElementById('dailyTrendChart');
+      const ctx = canvas.getContext('2d');
+      const gradient = ctx.createLinearGradient(0, 0, 0, 280);
+      gradient.addColorStop(0, 'rgba(18, 53, 91, 0.16)');
+      gradient.addColorStop(1, 'rgba(18, 53, 91, 0.01)');
 
       if (dailyChart) dailyChart.destroy();
-      dailyChart = new Chart(document.getElementById('dailyTrendChart').getContext('2d'), {
-        type: 'bar',
-        data: { labels: displayLabels, datasets },
+      dailyChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: displayLabels,
+          datasets: [{
+            label: 'អតិថិជនសរុបប្រចាំថ្ងៃ',
+            data: totalCounts,
+            borderColor: '#12355B',
+            borderWidth: 2.2,
+            backgroundColor: gradient,
+            fill: true,
+            tension: 0.4,
+            cubicInterpolationMode: 'monotone',
+            pointBackgroundColor: '#12355B',
+            pointBorderColor: '#ffffff',
+            pointBorderWidth: 2,
+            pointRadius: 4.5,
+            pointHoverRadius: 6.5,
+            pointHoverBackgroundColor: '#12355B',
+            pointHoverBorderColor: '#ffffff'
+          }]
+        },
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          layout: { padding: { top: 18, right: 12, left: 4, bottom: 0 } },
           plugins: {
-            legend: {
-              position: 'top',
-              align: 'end',
-              labels: { color: '#334155', font: { family: "'Kantumruy Pro', 'Inter', sans-serif", size: 12 }, usePointStyle: true, boxWidth: 8 }
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#12355B',
+              titleFont: { family: "'Inter', 'Kantumruy Pro', sans-serif", size: 12 },
+              bodyFont: { family: "'Kantumruy Pro', 'Inter', sans-serif", size: 12.5 },
+              padding: 10,
+              cornerRadius: 8,
+              displayColors: false,
+              callbacks: {
+                label: (c) => `អតិថិជន: ${c.parsed.y} នាក់`
+              }
             }
           },
           scales: {
-            x: { stacked: trendMode === 'stacked', grid: { display: false }, ticks: { color: '#475569' } },
-            y: { stacked: trendMode === 'stacked', beginAtZero: true, ticks: { stepSize: 1, precision: 0, color: '#475569' }, grid: { color: '#e2e8f0' } }
+            x: {
+              grid: { display: false },
+              border: { color: '#cbd5e1' },
+              ticks: {
+                autoSkip: false,
+                maxRotation: 0,
+                color: '#64748b',
+                font: { family: "'Inter', sans-serif", size: 11.5 },
+                callback: function(value, index) {
+                  if (!hasAnyValue || labels.length <= 10) return displayLabels[index];
+                  return totalCounts[index] > 0 ? displayLabels[index] : '';
+                }
+              }
+            },
+            y: {
+              beginAtZero: true,
+              suggestedMax: maxVal + 1,
+              border: { display: false },
+              ticks: {
+                stepSize: 1,
+                precision: 0,
+                color: '#64748b',
+                font: { family: "'Inter', sans-serif", size: 11.5 },
+                padding: 8
+              },
+              grid: { color: '#e2e8f0' }
+            }
           }
-        }
+        },
+        plugins: [dailyPointLabelsPlugin]
       });
     }
 
