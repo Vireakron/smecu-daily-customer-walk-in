@@ -1342,6 +1342,10 @@
           <input type="hidden" id="edit-id" />
           <div class="form-grid-3">
             <div class="form-group">
+              <label for="f-date">កាលបរិច្ឆេទ *</label>
+              <input type="date" id="f-date" required />
+            </div>
+            <div class="form-group">
               <label for="f-time">ម៉ោង *</label>
               <input type="time" id="f-time" required />
             </div>
@@ -1404,7 +1408,6 @@
               <input type="text" id="f-filled-by" placeholder="SCU - ឈ្មោះមន្ត្រី..." />
             </div>
           </div>
-          <input type="hidden" id="f-date" />
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline" onclick="closeModal()">បោះបង់</button>
@@ -2211,12 +2214,12 @@
             showToast('បានកែសម្រួលទិន្នន័យដោយជោគជ័យ!');
           } else {
             entries.unshift(saved);
-            const toInput = document.getElementById('filter-to');
-            const fromInput = document.getElementById('filter-from');
-            if (toInput.value && saved.date > toInput.value) toInput.value = saved.date;
-            if (fromInput.value && saved.date < fromInput.value) fromInput.value = saved.date;
             showToast('បានបញ្ចូលអតិថិជនថ្មីដោយជោគជ័យ!');
           }
+          const toInput = document.getElementById('filter-to');
+          const fromInput = document.getElementById('filter-from');
+          if (toInput.value && saved.date > toInput.value) toInput.value = saved.date;
+          if (fromInput.value && saved.date < fromInput.value) fromInput.value = saved.date;
           localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
         } catch (err) {
           console.error('Supabase save error:', err);
