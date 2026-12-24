@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
   <style>
     :root {
       --bg-60: #F4F7FA;
@@ -1422,10 +1423,18 @@
       </div>
       <div class="modal-body">
         <p style="font-size: 13px; color: var(--text-soft); margin-bottom: 14px;">
-          ដើម្បីឱ្យក្រុមសេវាជួរមុខ និងអ្នកគ្រប់គ្រងប្រើប្រាស់ទិន្នន័យរួមគ្នា អ្នកអាចដំណើរការ <code>server.py</code> លើបណ្ដាញរួម ឬភ្ជាប់ Google Apps Script URL ខាងក្រោម៖
+          ភ្ជាប់ទៅ <strong>Supabase (PostgreSQL)</strong> (ណែនាំ — មិនបាច់ប្រើ Server ទេ) ឬ Google Apps Script URL៖
         </p>
         <div class="form-group">
-          <label for="gsheet-url">Google Apps Script Web App URL</label>
+          <label for="supabase-url">Supabase Project URL</label>
+          <input type="url" id="supabase-url" placeholder="https://xxxxxxxxxxxx.supabase.co" />
+        </div>
+        <div class="form-group">
+          <label for="supabase-key">Supabase Publishable / Anon Key</label>
+          <input type="text" id="supabase-key" placeholder="sb_publishable_... ឬ eyJhbGciOi..." />
+        </div>
+        <div class="form-group">
+          <label for="gsheet-url">Google Apps Script Web App URL (ជម្រើសបន្ថែម)</label>
           <input type="url" id="gsheet-url" placeholder="https://script.google.com/macros/s/.../exec" />
         </div>
       </div>
@@ -1463,14 +1472,113 @@
 
     const STORAGE_KEY = 'crm_walkin_entries_v3';
     const ROLE_KEY = 'crm_walkin_role_v3';
+    const SUPABASE_URL_KEY = 'crm_walkin_supabase_url';
+    const SUPABASE_KEY_KEY = 'crm_walkin_supabase_key';
+    const DEFAULT_SUPABASE_URL = 'https://glhbtfdecmpmrrvtkfto.supabase.co';
+    const DEFAULT_SUPABASE_KEY = 'sb_publishable_l3smLp9rIeDaHJhE16TyZQ_M-N2lw86';
     const GSHEET_KEY = 'crm_walkin_gsheet_url';
-    const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyjemtCkLvIzY_Tx-jkggsVJEbjBgZtI32SclPcUkqFrySpHUauil56R0ABmXrKcuZcSQ/exec';
+    const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbxYoxfKhAYELAEcxJyQzJF4vzT91zKYW3-rpSutzTEYShqXx4QPu0pCne-y1oKGRqdo/exec';
     const FILLED_BY_KEY = 'crm_walkin_filled_by';
     const ROLE_PINS = { manager: '482910' };
+
+    let supabaseClient = null;
+    let supabaseClientKey = '';
+
+    function getSupabaseUrl() {
+      const saved = localStorage.getItem(SUPABASE_URL_KEY);
+      return String(saved === null ? DEFAULT_SUPABASE_URL : saved).trim().replace(/\/+$/, '');
+    }
+
+    function getSupabaseKey() {
+      const saved = localStorage.getItem(SUPABASE_KEY_KEY);
+      return String(saved === null ? DEFAULT_SUPABASE_KEY : saved).trim();
+    }
+
+    function getSupabaseClient() {
+      const url = getSupabaseUrl();
+      const key = getSupabaseKey();
+      if (!url || !key || !window.supabase || typeof window.supabase.createClient !== 'function') {
+        return null;
+      }
+      const cacheKey = `${url}|${key}`;
+      if (!supabaseClient || supabaseClientKey !== cacheKey) {
+        supabaseClient = window.supabase.createClient(url, key);
+        supabaseClientKey = cacheKey;
+      }
+      return supabaseClient;
+    }
+
+    function entryToDbRow(entry) {
+      return {
+        date: normalizeDateToISO(entry.date) || todayISO(),
+        time: normalizeTimeTo24h(entry.time) || '',
+        customer_type: String(entry.customerType || 'ថ្មី').trim() || 'ថ្មី',
+        location: String(entry.location || '-').trim() || '-',
+        business_name: String(entry.businessName || '-').trim() || '-',
+        rep: String(entry.rep || '-').trim() || '-',
+        phone: String(entry.phone || '-').trim() || '-',
+        business_type: String(entry.businessType || '').trim(),
+        service_used: String(entry.serviceUsed || '').trim(),
+        channel: String(entry.channel || 'មកផ្ទាល់').trim() || 'មកផ្ទាល់',
+        referral: String(entry.referral || '').trim(),
+        challenges: String(entry.challenges || '').trim(),
+        requests: String(entry.requests || '').trim(),
+        filled_by: String(entry.filledBy || '').trim()
+      };
+    }
 
     function getGSheetUrl() {
       const saved = localStorage.getItem(GSHEET_KEY);
       return saved === null ? DEFAULT_GSHEET_URL : saved;
+    }
+
+    function normalizeDateToISO(val) {
+      if (!val) return '';
+      const s = String(val).trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      if (/^\d{4}-\d{2}-\d{2}T/.test(s)) return s.slice(0, 10);
+      const months = { jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06', jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12' };
+      const dMonY = s.match(/^(\d{1,2})[-/\s]([A-Za-z]{3,})[-/\s](\d{4})$/);
+      if (dMonY) {
+        const m = months[dMonY[2].slice(0, 3).toLowerCase()];
+        if (m) return `${dMonY[3]}-${m}-${String(dMonY[1]).padStart(2, '0')}`;
+      }
+      return s;
+    }
+
+    function normalizeTimeTo24h(val) {
+      if (!val) return '';
+      const s = String(val).trim();
+      if (/^\d{2}:\d{2}$/.test(s)) return s;
+      const m12 = s.match(/^(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM)$/i);
+      if (m12) {
+        let h = parseInt(m12[1], 10);
+        if (m12[3].toUpperCase() === 'PM' && h < 12) h += 12;
+        if (m12[3].toUpperCase() === 'AM' && h === 12) h = 0;
+        return `${String(h).padStart(2, '0')}:${m12[2]}`;
+      }
+      const m24 = s.match(/^(\d{1,2}):(\d{2})/);
+      return m24 ? `${String(m24[1]).padStart(2, '0')}:${m24[2]}` : s;
+    }
+
+    function normalizeEntry(item, idx = 0) {
+      return {
+        id: Number(item.id || item.rowIndex || item.no || (idx + 1)),
+        date: normalizeDateToISO(item.date),
+        time: normalizeTimeTo24h(item.time),
+        customerType: String(item.customerType ?? item.customer_type ?? 'ថ្មី').trim() || 'ថ្មី',
+        location: String(item.location || '-').trim() || '-',
+        businessName: String(item.businessName ?? item.business_name ?? '-').trim() || '-',
+        rep: String(item.rep ?? item.representative ?? '-').trim() || '-',
+        phone: String(item.phone || '-').trim() || '-',
+        businessType: String(item.businessType ?? item.business_type ?? '').trim(),
+        serviceUsed: String(item.serviceUsed ?? item.service_used ?? '').trim(),
+        channel: String(item.channel || 'មកផ្ទាល់').trim() || 'មកផ្ទាល់',
+        referral: String(item.referral ?? item.referralSource ?? '').trim(),
+        challenges: String(item.challenges || '').trim(),
+        requests: String(item.requests || '').trim(),
+        filledBy: String(item.filledBy ?? item.filled_by ?? '').trim()
+      };
     }
 
     let currentRole = null;
@@ -1548,6 +1656,28 @@
     }
 
     async function loadEntries() {
+      const sb = getSupabaseClient();
+      if (sb) {
+        try {
+          const { data, error } = await sb
+            .from('walkin_entries')
+            .select('*')
+            .order('date', { ascending: false })
+            .order('time', { ascending: false })
+            .order('id', { ascending: false });
+          if (!error && Array.isArray(data)) {
+            entries = data.map((item, idx) => normalizeEntry(item, idx));
+            backendMode = 'supabase';
+            document.getElementById('sync-status-text').textContent = 'Supabase (Live)';
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+            return;
+          }
+          if (error) console.error('Supabase load error:', error);
+        } catch (err) {
+          console.error('Supabase load exception:', err);
+        }
+      }
+
       if (window.location.protocol.startsWith('http')) {
         try {
           const res = await fetch('/api/entries', { cache: 'no-store' });
@@ -1565,9 +1695,10 @@
         try {
           const res = await fetch(gsheetUrl, { cache: 'no-store' });
           if (res.ok) {
-            const data = await res.json();
-            if (Array.isArray(data)) {
-              entries = data;
+            const payload = await res.json();
+            const list = Array.isArray(payload) ? payload : (Array.isArray(payload?.data) ? payload.data : null);
+            if (list) {
+              entries = list.map((item, idx) => normalizeEntry(item, idx));
               backendMode = 'gsheet';
               document.getElementById('sync-status-text').textContent = 'Google Sheets';
               localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
@@ -1606,7 +1737,7 @@
             await fetch(gsheetUrl, {
               method: 'POST',
               mode: 'no-cors',
-              headers: { 'Content-Type': 'application/json' },
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
               body: JSON.stringify({ action: 'syncAll', entries })
             });
           } catch (err) {}
@@ -1665,8 +1796,27 @@
         filledBy: filledBy
       };
 
-      entries.push(payload);
-      await persistEntries();
+      if (backendMode === 'supabase') {
+        const sb = getSupabaseClient();
+        try {
+          const { data, error } = await sb
+            .from('walkin_entries')
+            .insert([entryToDbRow(payload)])
+            .select()
+            .single();
+          if (error) throw error;
+          const created = normalizeEntry(data);
+          entries.unshift(created);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+        } catch (err) {
+          console.error('Supabase insert error:', err);
+          showToast('⚠️ មិនអាចរក្សាទុកទៅ Supabase បានទេ');
+          return;
+        }
+      } else {
+        entries.push(payload);
+        await persistEntries();
+      }
       resetFrontDeskForm();
       updateFrontDeskTodayCount();
 
@@ -2046,20 +2196,48 @@
         filledBy: document.getElementById('f-filled-by').value.trim()
       };
 
-      if (editId) {
-        const idx = entries.findIndex(item => item.id === Number(editId));
-        if (idx !== -1) entries[idx] = payload;
-        showToast('បានកែសម្រួលទិន្នន័យដោយជោគជ័យ!');
+      if (backendMode === 'supabase') {
+        const sb = getSupabaseClient();
+        try {
+          const row = entryToDbRow(payload);
+          const { data, error } = editId
+            ? await sb.from('walkin_entries').update(row).eq('id', Number(editId)).select().single()
+            : await sb.from('walkin_entries').insert([row]).select().single();
+          if (error) throw error;
+          const saved = normalizeEntry(data);
+          if (editId) {
+            const idx = entries.findIndex(item => item.id === Number(editId));
+            if (idx !== -1) entries[idx] = saved;
+            showToast('បានកែសម្រួលទិន្នន័យដោយជោគជ័យ!');
+          } else {
+            entries.unshift(saved);
+            const toInput = document.getElementById('filter-to');
+            const fromInput = document.getElementById('filter-from');
+            if (toInput.value && saved.date > toInput.value) toInput.value = saved.date;
+            if (fromInput.value && saved.date < fromInput.value) fromInput.value = saved.date;
+            showToast('បានបញ្ចូលអតិថិជនថ្មីដោយជោគជ័យ!');
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+        } catch (err) {
+          console.error('Supabase save error:', err);
+          showToast('⚠️ មិនអាចរក្សាទុកទៅ Supabase បានទេ');
+          return;
+        }
       } else {
-        entries.push(payload);
-        const toInput = document.getElementById('filter-to');
-        const fromInput = document.getElementById('filter-from');
-        if (toInput.value && payload.date > toInput.value) toInput.value = payload.date;
-        if (fromInput.value && payload.date < fromInput.value) fromInput.value = payload.date;
-        showToast('បានបញ្ចូលអតិថិជនថ្មីដោយជោគជ័យ!');
+        if (editId) {
+          const idx = entries.findIndex(item => item.id === Number(editId));
+          if (idx !== -1) entries[idx] = payload;
+          showToast('បានកែសម្រួលទិន្នន័យដោយជោគជ័យ!');
+        } else {
+          entries.push(payload);
+          const toInput = document.getElementById('filter-to');
+          const fromInput = document.getElementById('filter-from');
+          if (toInput.value && payload.date > toInput.value) toInput.value = payload.date;
+          if (fromInput.value && payload.date < fromInput.value) fromInput.value = payload.date;
+          showToast('បានបញ្ចូលអតិថិជនថ្មីដោយជោគជ័យ!');
+        }
+        await persistEntries();
       }
-
-      await persistEntries();
       closeModal();
       renderDashboard();
       renderTable();
@@ -2072,8 +2250,22 @@
 
     async function deleteEntry(id) {
       if (!confirm('តើអ្នកពិតជាចង់លុបកំណត់ត្រានេះមែនទេ?')) return;
-      entries = entries.filter(e => e.id !== id);
-      await persistEntries();
+      if (backendMode === 'supabase') {
+        const sb = getSupabaseClient();
+        try {
+          const { error } = await sb.from('walkin_entries').delete().eq('id', id);
+          if (error) throw error;
+        } catch (err) {
+          console.error('Supabase delete error:', err);
+          showToast('⚠️ មិនអាចលុបពី Supabase បានទេ');
+          return;
+        }
+        entries = entries.filter(e => e.id !== id);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      } else {
+        entries = entries.filter(e => e.id !== id);
+        await persistEntries();
+      }
       renderDashboard();
       renderTable();
       showToast('បានលុបកំណត់ត្រាដោយជោគជ័យ');
@@ -2082,8 +2274,25 @@
     async function resetDemoData(e) {
       e.preventDefault();
       if (!confirm('ស្ដារទិន្នន័យដើមទាំង ១៩ កំណត់ត្រាពីឯកសារ Excel ឡើងវិញ?')) return;
-      entries = JSON.parse(JSON.stringify(INITIAL_DATA));
-      await persistEntries();
+      if (backendMode === 'supabase') {
+        const sb = getSupabaseClient();
+        try {
+          const { error: delErr } = await sb.from('walkin_entries').delete().gt('id', 0);
+          if (delErr) throw delErr;
+          const rows = INITIAL_DATA.map(entryToDbRow);
+          const { data, error: insErr } = await sb.from('walkin_entries').insert(rows).select();
+          if (insErr) throw insErr;
+          entries = (data || []).map((item, idx) => normalizeEntry(item, idx));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+        } catch (err) {
+          console.error('Supabase reset error:', err);
+          showToast('⚠️ មិនអាចស្ដារទិន្នន័យទៅ Supabase បានទេ');
+          return;
+        }
+      } else {
+        entries = JSON.parse(JSON.stringify(INITIAL_DATA));
+        await persistEntries();
+      }
       applyDatePreset('all');
       renderTable();
       showToast('បានស្ដារទិន្នន័យដើមឡើងវិញ');
@@ -2106,31 +2315,41 @@
     }
 
     function openSyncModal() {
+      document.getElementById('supabase-url').value = getSupabaseUrl() || '';
+      document.getElementById('supabase-key').value = getSupabaseKey() || '';
       document.getElementById('gsheet-url').value = getGSheetUrl() || '';
       document.getElementById('sync-modal').classList.add('open');
     }
     function closeSyncModal() { document.getElementById('sync-modal').classList.remove('open'); }
     async function saveGSheetUrl() {
-      const url = document.getElementById('gsheet-url').value.trim();
-      if (url) {
-        localStorage.setItem(GSHEET_KEY, url);
-        closeSyncModal();
-        await loadEntries();
-        applyDatePreset('all');
-        renderTable();
-        if (backendMode === 'gsheet') {
-          showToast('បានភ្ជាប់ Google Sheet!');
-        } else {
-          showToast('⚠️ មិនអាចភ្ជាប់ Google Sheet បានទេ — សូមពិនិត្យសិទ្ធិ Deploy (Who has access: Anyone)');
-        }
+      const sbUrl = document.getElementById('supabase-url').value.trim().replace(/\/+$/, '');
+      const sbKey = document.getElementById('supabase-key').value.trim();
+      const sheetUrl = document.getElementById('gsheet-url').value.trim();
+      localStorage.setItem(SUPABASE_URL_KEY, sbUrl);
+      localStorage.setItem(SUPABASE_KEY_KEY, sbKey);
+      localStorage.setItem(GSHEET_KEY, sheetUrl);
+      closeSyncModal();
+      await loadEntries();
+      applyDatePreset('all');
+      renderTable();
+      if (backendMode === 'supabase') {
+        showToast('បានភ្ជាប់ Supabase (PostgreSQL)!');
+      } else if (backendMode === 'gsheet') {
+        showToast('បានភ្ជាប់ Google Sheet!');
+      } else {
+        showToast('⚠️ មិនអាចភ្ជាប់ Backend បានទេ — កំពុងប្រើ Local Storage');
       }
     }
     async function clearGSheetUrl() {
+      localStorage.setItem(SUPABASE_URL_KEY, '');
+      localStorage.setItem(SUPABASE_KEY_KEY, '');
       localStorage.setItem(GSHEET_KEY, '');
+      document.getElementById('supabase-url').value = '';
+      document.getElementById('supabase-key').value = '';
       document.getElementById('gsheet-url').value = '';
       closeSyncModal();
       await loadEntries();
-      showToast('បានផ្ដាច់ Google Sheet');
+      showToast('បានផ្ដាច់ការភ្ជាប់ Backend');
     }
 
     document.getElementById('entry-modal').addEventListener('click', e => { if (e.target.id === 'entry-modal') closeModal(); });
