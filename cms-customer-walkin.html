@@ -1158,9 +1158,6 @@
             <span class="count-badge" id="total-count-badge">0</span>
           </button>
         </div>
-        <div style="font-size: 12px; color: var(--muted); padding: 8px 0;">
-          <a href="#" onclick="resetDemoData(event)" style="color: var(--navy-30); text-decoration: none; font-weight: 600;">ស្ដារទិន្នន័យដើមពី Excel</a>
-        </div>
       </div>
 
       <main class="content">
@@ -1747,8 +1744,7 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) { entries = JSON.parse(raw); return; }
       } catch (e) {}
-      entries = JSON.parse(JSON.stringify(INITIAL_DATA));
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      entries = [];
     }
 
     async function persistEntries() {
@@ -2398,33 +2394,6 @@
       renderDashboard();
       renderTable();
       showToast('បានលុបកំណត់ត្រាដោយជោគជ័យ');
-    }
-
-    async function resetDemoData(e) {
-      e.preventDefault();
-      if (!confirm('ស្ដារទិន្នន័យដើមទាំង ១៩ កំណត់ត្រាពីឯកសារ Excel ឡើងវិញ?')) return;
-      if (backendMode === 'supabase') {
-        const sb = getSupabaseClient();
-        try {
-          const { error: delErr } = await sb.from('walkin_entries').delete().gt('id', 0);
-          if (delErr) throw delErr;
-          const rows = INITIAL_DATA.map(entryToDbRow);
-          const { data, error: insErr } = await sb.from('walkin_entries').insert(rows).select();
-          if (insErr) throw insErr;
-          entries = (data || []).map((item, idx) => normalizeEntry(item, idx));
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-        } catch (err) {
-          console.error('Supabase reset error:', err);
-          showToast('⚠️ មិនអាចស្ដារទិន្នន័យទៅ Supabase បានទេ');
-          return;
-        }
-      } else {
-        entries = JSON.parse(JSON.stringify(INITIAL_DATA));
-        await persistEntries();
-      }
-      applyDatePreset('all');
-      renderTable();
-      showToast('បានស្ដារទិន្នន័យដើមឡើងវិញ');
     }
 
     function exportCSV() {
