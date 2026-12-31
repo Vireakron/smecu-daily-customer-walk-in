@@ -2204,13 +2204,13 @@
         referralWrap.style.display = 'flex';
         const counts = {};
         data.forEach(e => { const k = (e.referral || 'មិនបានបញ្ជាក់').trim(); counts[k] = (counts[k] || 0) + 1; });
-        const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 7);
+        const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
         const maxVal = sorted.length ? sorted[0][1] : 1;
         referralWrap.innerHTML = sorted.length === 0
           ? '<div class="empty-state">គ្មានទិន្នន័យ</div>'
           : sorted.map(([name, val]) => `
               <div>
-                <div class="bar-row-top"><span style="font-weight:500;color:var(--text);">${name}</span><span style="font-weight:700;color:var(--navy-30);font-family:'Inter',sans-serif;">${val}</span></div>
+                <div class="bar-row-top"><span style="font-weight:500;color:var(--text);">${escapeHtml(name)}</span><span style="font-weight:700;color:var(--navy-30);font-family:'Inter',sans-serif;">${val}</span></div>
                 <div class="bar-track"><div class="bar-fill" style="width:${Math.round((val / maxVal) * 100)}%"></div></div>
               </div>
             `).join('');
