@@ -789,6 +789,39 @@
     .bar-track { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--navy-30), var(--gold-10)); }
 
+    .province-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px 22px;
+    }
+    .province-item {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .province-item.is-zero {
+      opacity: 0.55;
+      background: #fcfdff;
+    }
+    .province-item.is-unspecified {
+      border-style: dashed;
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+    .province-val {
+      font-weight: 700;
+      color: var(--navy-30);
+      font-family: 'Inter', sans-serif;
+      white-space: nowrap;
+    }
+    .province-pct {
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 12px;
+      margin-left: 4px;
+    }
+
     /* Table */
     .table-toolbar {
       display: flex;
@@ -951,6 +984,7 @@
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .two-col-grid { grid-template-columns: 1fr; }
       .form-grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .province-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 820px) {
@@ -960,6 +994,7 @@
       .filled-by-wrap { margin-left: 0; }
       .form-grid-3, .form-grid-2 { grid-template-columns: 1fr; }
       .pie-layout { grid-template-columns: 1fr; }
+      .province-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1072,8 +1107,8 @@
                   </select>
                 </div>
                 <div class="form-group">
-                  <label for="fd-location">ទីតាំងអាជីវកម្ម</label>
-                  <input type="text" id="fd-location" placeholder="ឧ. ភ្នំពេញ, កណ្ដាល, សៀមរាប..." />
+                  <label for="fd-location">ទីតាំងអាជីវកម្ម (រាជធានី-ខេត្ត)</label>
+                  <select id="fd-location"></select>
                 </div>
 
                 <div class="form-group">
@@ -1273,6 +1308,19 @@
               </div>
             </div>
           </div>
+
+          <div class="card glass">
+            <div class="card-header">
+              <div>
+                <div class="card-title" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span>ស្ថិតិតាមរាជធានី-ខេត្ត</span>
+                  <span class="tag tag-slate" id="province-coverage-badge" style="font-size:11.5px;">0 / 25 រាជធានី-ខេត្ត</span>
+                </div>
+                <div class="card-subtitle">ការបែងចែកចំនួនអតិថិជនតាមទីតាំងប្រកបអាជីវកម្ម (២៥ រាជធានី-ខេត្ត) សម្រាប់របាយការណ៍ស្ថិតិ</div>
+              </div>
+            </div>
+            <div class="province-grid" id="province-bar-grid"></div>
+          </div>
         </section>
 
         <!-- FULL DATA TABLE -->
@@ -1284,6 +1332,7 @@
                 <input type="text" id="search-input" placeholder="ស្វែងរក ឈ្មោះអតិថិជន, អាជីវកម្ម, ទីតាំង, បញ្ហាប្រឈម..." oninput="renderTable()" />
               </div>
               <div class="filter-group">
+                <select class="filter-select" id="table-filter-location" onchange="renderTable()"></select>
                 <select class="filter-select" id="table-filter-channel" onchange="renderTable()">
                   <option value="">ចរន្តទាំងអស់</option>
                   <option value="មកផ្ទាល់">មកផ្ទាល់</option>
@@ -1385,8 +1434,8 @@
               </select>
             </div>
             <div class="form-group">
-              <label for="f-location">ទីតាំងអាជីវកម្ម</label>
-              <input type="text" id="f-location" />
+              <label for="f-location">ទីតាំងអាជីវកម្ម (រាជធានី-ខេត្ត)</label>
+              <select id="f-location"></select>
             </div>
 
             <div class="form-group">
@@ -1622,6 +1671,124 @@
     let dailyChart = null;
     let businessPieChart = null;
     let channelPieChart = null;
+
+    const CAMBODIA_CAPITAL = 'ភ្នំពេញ';
+    const CAMBODIA_PROVINCES_24 = [
+      'កណ្ដាល',
+      'កំពង់ចាម',
+      'កំពង់ឆ្នាំង',
+      'កំពង់ស្ពឺ',
+      'កំពង់ធំ',
+      'កំពត',
+      'កែប',
+      'កោះកុង',
+      'ក្រចេះ',
+      'តាកែវ',
+      'ត្បូងឃ្មុំ',
+      'បន្ទាយមានជ័យ',
+      'បាត់ដំបង',
+      'ប៉ៃលិន',
+      'ពោធិ៍សាត់',
+      'ព្រៃវែង',
+      'ព្រះវិហារ',
+      'ព្រះសីហនុ',
+      'មណ្ឌលគិរី',
+      'រតនគិរី',
+      'សៀមរាប',
+      'ស្ទឹងត្រែង',
+      'ស្វាយរៀង',
+      'ឧត្តរមានជ័យ'
+    ];
+    const ALL_CAMBODIA_PROVINCES = [CAMBODIA_CAPITAL, ...CAMBODIA_PROVINCES_24];
+    const PROVINCE_SET = new Set(ALL_CAMBODIA_PROVINCES);
+    const PROVINCE_ALIASES = {
+      'ភ្នំពេញ': 'ភ្នំពេញ',
+      'phnom penh': 'ភ្នំពេញ',
+      'pp': 'ភ្នំពេញ',
+      'កណ្តាល': 'កណ្ដាល',
+      'កណ្ដាល': 'កណ្ដាល',
+      'kandal': 'កណ្ដាល',
+      'កំពង់ចាម': 'កំពង់ចាម',
+      'kampong cham': 'កំពង់ចាម',
+      'កំពង់ឆ្នាំង': 'កំពង់ឆ្នាំង',
+      'kampong chhnang': 'កំពង់ឆ្នាំង',
+      'កំពង់ស្ពឺ': 'កំពង់ស្ពឺ',
+      'kampong speu': 'កំពង់ស្ពឺ',
+      'កំពង់ធំ': 'កំពង់ធំ',
+      'kampong thom': 'កំពង់ធំ',
+      'កំពត': 'កំពត',
+      'kampot': 'កំពត',
+      'កែប': 'កែប',
+      'kep': 'កែប',
+      'កោះកុង': 'កោះកុង',
+      'koh kong': 'កោះកុង',
+      'ក្រចេះ': 'ក្រចេះ',
+      'kratie': 'ក្រចេះ',
+      'តាកែវ': 'តាកែវ',
+      'takeo': 'តាកែវ',
+      'ត្បូងឃ្មុំ': 'ត្បូងឃ្មុំ',
+      'tboung khmum': 'ត្បូងឃ្មុំ',
+      'បន្ទាយមានជ័យ': 'បន្ទាយមានជ័យ',
+      'បន្ទាយមានជយ': 'បន្ទាយមានជ័យ',
+      'banteay meanchey': 'បន្ទាយមានជ័យ',
+      'បាត់ដំបង': 'បាត់ដំបង',
+      'battambang': 'បាត់ដំបង',
+      'ប៉ៃលិន': 'ប៉ៃលិន',
+      'pailin': 'ប៉ៃលិន',
+      'ពោធិ៍សាត់': 'ពោធិ៍សាត់',
+      'ពោធិសាត់': 'ពោធិ៍សាត់',
+      'pursat': 'ពោធិ៍សាត់',
+      'ព្រៃវែង': 'ព្រៃវែង',
+      'prey veng': 'ព្រៃវែង',
+      'ព្រះវិហារ': 'ព្រះវិហារ',
+      'preah vihear': 'ព្រះវិហារ',
+      'ព្រះសីហនុ': 'ព្រះសីហនុ',
+      'កំពង់សោម': 'ព្រះសីហនុ',
+      'preah sihanouk': 'ព្រះសីហនុ',
+      'sihanoukville': 'ព្រះសីហនុ',
+      'មណ្ឌលគិរី': 'មណ្ឌលគិរី',
+      'mondulkiri': 'មណ្ឌលគិរី',
+      'រតនគិរី': 'រតនគិរី',
+      'ratanakiri': 'រតនគិរី',
+      'សៀមរាប': 'សៀមរាប',
+      'siem reap': 'សៀមរាប',
+      'ស្ទឹងត្រែង': 'ស្ទឹងត្រែង',
+      'stung treng': 'ស្ទឹងត្រែង',
+      'ស្វាយរៀង': 'ស្វាយរៀង',
+      'svay rieng': 'ស្វាយរៀង',
+      'ឧត្តរមានជ័យ': 'ឧត្តរមានជ័យ',
+      'ឧត្ដរមានជ័យ': 'ឧត្តរមានជ័យ',
+      'oddar meanchey': 'ឧត្តរមានជ័យ'
+    };
+
+    function normalizeProvince(raw) {
+      const s = String(raw || '').trim();
+      if (!s || s === '-') return '';
+      const stripped = s.replace(/^(រាជធានី|ខេត្ត|ក្រុង)\s*/u, '').trim();
+      const key = stripped.toLowerCase();
+      if (PROVINCE_ALIASES[key]) return PROVINCE_ALIASES[key];
+      if (PROVINCE_SET.has(stripped)) return stripped;
+      return s;
+    }
+
+    function buildProvinceOptionsHtml(placeholderText, includeUnspecified = false) {
+      let html = `<option value="">${placeholderText}</option>`;
+      html += `<optgroup label="រាជធានី"><option value="${CAMBODIA_CAPITAL}">${CAMBODIA_CAPITAL}</option></optgroup>`;
+      html += `<optgroup label="ខេត្ត (២៤)">` + CAMBODIA_PROVINCES_24.map(p => `<option value="${p}">${p}</option>`).join('') + `</optgroup>`;
+      if (includeUnspecified) {
+        html += `<option value="__EMPTY__">មិនបានបញ្ជាក់</option>`;
+      }
+      return html;
+    }
+
+    function populateProvinceSelects() {
+      const fdEl = document.getElementById('fd-location');
+      if (fdEl) fdEl.innerHTML = buildProvinceOptionsHtml('-- ជ្រើសរើសរាជធានី-ខេត្ត --');
+      const fEl = document.getElementById('f-location');
+      if (fEl) fEl.innerHTML = buildProvinceOptionsHtml('-- ជ្រើសរើសរាជធានី-ខេត្ត --');
+      const filterEl = document.getElementById('table-filter-location');
+      if (filterEl) filterEl.innerHTML = buildProvinceOptionsHtml('រាជធានី-ខេត្តទាំងអស់', true);
+    }
 
     const COLORS = ['#12355B', '#F0B429', '#0891b2', '#059669', '#7c3aed', '#e11d48', '#2563eb', '#0d9488', '#ea580c', '#64748b'];
 
@@ -1964,8 +2131,8 @@
 
       const locationCounts = {};
       data.forEach(e => {
-        const loc = String(e.location || '').trim();
-        if (loc && loc !== '-') {
+        const loc = normalizeProvince(e.location);
+        if (loc) {
           locationCounts[loc] = (locationCounts[loc] || 0) + 1;
         }
       });
@@ -1986,6 +2153,7 @@
       renderDailyTrendChart(data, fromVal, toVal);
       renderBusinessPieChart(data);
       renderRightPanel(data);
+      renderProvinceStats(data);
     }
 
     function setTrendMode(mode) {
@@ -2007,6 +2175,59 @@
       document.getElementById('right-channel').classList.toggle('active', mode === 'channel');
       document.getElementById('right-referral').classList.toggle('active', mode === 'referral');
       renderRightPanel(getFilteredDashboardEntries());
+    }
+
+    function renderProvinceStats(data) {
+      const grid = document.getElementById('province-bar-grid');
+      const badge = document.getElementById('province-coverage-badge');
+      if (!grid) return;
+
+      const total = data.length;
+      const counts = {};
+      let unspecifiedCount = 0;
+
+      data.forEach(e => {
+        const loc = normalizeProvince(e.location);
+        if (!loc) {
+          unspecifiedCount++;
+        } else {
+          counts[loc] = (counts[loc] || 0) + 1;
+        }
+      });
+
+      const activeOfficialCount = ALL_CAMBODIA_PROVINCES.filter(p => (counts[p] || 0) > 0).length;
+      if (badge) {
+        badge.textContent = `${activeOfficialCount} / ${ALL_CAMBODIA_PROVINCES.length} រាជធានី-ខេត្ត`;
+      }
+
+      const rows = Object.entries(counts)
+        .sort((a, b) => b[1] - a[1])
+        .map(([name, val]) => ({ name, val, isUnspecified: false }));
+
+      if (unspecifiedCount > 0) {
+        rows.push({ name: 'មិនបានបញ្ជាក់', val: unspecifiedCount, isUnspecified: true });
+      }
+
+      if (rows.length === 0) {
+        grid.innerHTML = '<div class="empty-state" style="grid-column:1 / -1;">គ្មានទិន្នន័យក្នុងចន្លោះថ្ងៃនេះ</div>';
+        return;
+      }
+
+      const maxVal = Math.max(1, ...rows.map(r => r.val));
+      grid.innerHTML = rows.map(r => {
+        const pct = total ? Math.round((r.val / total) * 100) : 0;
+        const barWidth = r.val ? Math.max(4, Math.round((r.val / maxVal) * 100)) : 0;
+        const cls = r.isUnspecified ? 'province-item is-unspecified' : 'province-item';
+        return `
+          <div class="${cls}">
+            <div class="bar-row-top">
+              <span style="font-weight:500;color:var(--text);">${escapeHtml(r.name)}</span>
+              <span class="province-val">${r.val}<span class="province-pct">(${pct}%)</span></span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${barWidth}%"></div></div>
+          </div>
+        `;
+      }).join('');
     }
 
     function enumerateDates(from, to) {
@@ -2219,10 +2440,19 @@
 
     function renderTable() {
       const q = (document.getElementById('search-input').value || '').toLowerCase().trim();
+      const fLocation = document.getElementById('table-filter-location').value;
       const fChannel = document.getElementById('table-filter-channel').value;
       const fSoap = document.getElementById('table-filter-soap').value;
 
       const filtered = entries.filter(e => {
+        if (fLocation) {
+          const normLoc = normalizeProvince(e.location);
+          if (fLocation === '__EMPTY__') {
+            if (normLoc) return false;
+          } else if (normLoc !== fLocation) {
+            return false;
+          }
+        }
         if (fChannel && e.channel !== fChannel) return false;
         if (fSoap === 'soap' && !isSoapBusiness(e.businessType)) return false;
         if (fSoap === 'non-soap' && isSoapBusiness(e.businessType)) return false;
@@ -2274,13 +2504,22 @@
 
     function openModal(entry = null) {
       document.getElementById('entry-form').reset();
+      const locSelect = document.getElementById('f-location');
+      locSelect.innerHTML = buildProvinceOptionsHtml('-- ជ្រើសរើសរាជធានី-ខេត្ត --');
       if (entry) {
         document.getElementById('modal-title').textContent = 'កែសម្រួលកំណត់ត្រាអតិថិជន';
         document.getElementById('edit-id').value = entry.id;
         document.getElementById('f-date').value = entry.date;
         document.getElementById('f-time').value = entry.time || '';
         document.getElementById('f-customer-type').value = entry.customerType || 'ថ្មី';
-        document.getElementById('f-location').value = entry.location || '';
+        const normLoc = normalizeProvince(entry.location);
+        if (normLoc && !PROVINCE_SET.has(normLoc)) {
+          const legacyOpt = document.createElement('option');
+          legacyOpt.value = normLoc;
+          legacyOpt.textContent = `${normLoc} (ទិន្នន័យចាស់)`;
+          locSelect.appendChild(legacyOpt);
+        }
+        locSelect.value = normLoc;
         document.getElementById('f-rep').value = entry.rep || '';
         document.getElementById('f-phone').value = entry.phone || '';
         document.getElementById('f-channel').value = entry.channel || 'មកផ្ទាល់';
@@ -2399,7 +2638,7 @@
     function exportCSV() {
       const headers = ['ល.រ.', 'កាលបរិច្ឆេទ', 'ម៉ោង', 'អតិថិជន', 'ទីតាំងអាជីវកម្ម', 'ឈ្មោះអតិថិជន', 'លេខទំនាក់ទំនង', 'ចរន្តប្រើប្រាស់', 'ប្រភេទអាជីវកម្ម', 'ឈ្មោះអាជីវកម្ម', 'ប្រភពណែនាំ', 'បញ្ហាប្រឈម', 'សំណូមពរ', 'បំពេញដោយ'];
       const rows = entries.map((e, i) => [
-        i + 1, e.date, e.time, e.customerType, e.location, e.rep, e.phone, e.channel, e.businessType, e.businessName, e.referral, e.challenges, e.requests, e.filledBy
+        i + 1, e.date, e.time, e.customerType, normalizeProvince(e.location) || e.location, e.rep, e.phone, e.channel, e.businessType, e.businessName, e.referral, e.challenges, e.requests, e.filledBy
       ].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
       const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -2454,6 +2693,7 @@
     document.getElementById('sync-modal').addEventListener('click', e => { if (e.target.id === 'sync-modal') closeSyncModal(); });
 
     (function init() {
+      populateProvinceSelects();
       const params = new URLSearchParams(window.location.search);
       const savedRole = sessionStorage.getItem(ROLE_KEY);
 
